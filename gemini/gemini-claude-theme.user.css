@@ -1,0 +1,975 @@
+/* ==UserStyle==
+@name           Gemini - Claude theme
+@namespace      github.com/synkathairo/userstyles
+@version        4.10.1
+@description    Theme to make gemini.google.com resemble claude.ai, rebuilt from MHTML snapshots
+@preprocessor   stylus
+@var select     themeMode   "Color Mode"     ["auto:Auto (Follow Gemini)", "light:Force Light", "dark:Force Dark"]
+@var select     proseFont   "Response Font"  ["system:System Sans (Claude Default)", "serif:Serif (Claude Editorial)", "gemini:Keep Gemini Default"]
+@author         synkathairo (https://github.com/synkathairo)
+@updateURL      https://raw.githubusercontent.com/synkathairo/userstyles/refs/heads/master/gemini/gemini-claude-theme.user.css
+==/UserStyle== */
+
+@-moz-document domain("gemini.google.com") {
+
+  /* ==========================================================================
+     1. CLAUDE DESIGN TOKENS (Extracted from claude.ai MHTML)
+     ========================================================================== */
+
+  :root {
+    --claude-clay: #d97757;
+    --claude-clay-hover: #c96442;
+    --claude-clay-soft: rgba(217, 119, 87, 0.14);
+    --claude-clay-selection: rgba(217, 119, 87, 0.24);
+
+    --claude-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --claude-font-serif: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+    --claude-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Light Mode (--cds-* from claude.ai) */
+    --claude-bg: #ffffff;
+    --claude-bg-sidebar: #fafafa;
+    --claude-bg-card: #ffffff;
+    --claude-bg-user: rgba(0, 0, 0, 0.05);
+    --claude-bg-code: #fafafa;
+    --claude-bg-code-bar: rgba(0, 0, 0, 0.03);
+    --claude-bg-inline-code: rgba(0, 0, 0, 0.05);
+    --claude-hover: rgba(0, 0, 0, 0.05);
+    --claude-selected: rgba(0, 0, 0, 0.10);
+
+    --claude-text: rgba(0, 0, 0, 0.90);
+    --claude-text-secondary: rgba(0, 0, 0, 0.60);
+    --claude-text-muted: rgba(0, 0, 0, 0.44);
+    --claude-border: rgba(0, 0, 0, 0.08);
+    --claude-border-strong: rgba(0, 0, 0, 0.16);
+    --claude-composer-shadow: 0 4px 20px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(20, 20, 19, 0.10);
+    --claude-composer-shadow-focus: 0 4px 20px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(20, 20, 19, 0.22);
+
+    /* Luminous Code Block Syntax Tokens (Light) */
+    --claude-code-text: rgba(0, 0, 0, 0.90);
+    --claude-code-blue: #0550ae;
+    --claude-code-green: #116329;
+    --claude-code-purple: #6639ba;
+    --claude-code-red: #cf222e;
+    --claude-code-yellow: #9a6700;
+    --claude-code-teal: #0969da;
+    --claude-code-pink: #bf3989;
+    --claude-code-grey: #6e7781;
+    --claude-code-citron: #7d6b00;
+  }
+
+  if (themeMode == "dark") {
+    :root {
+      --claude-bg: #191919;
+      --claude-bg-sidebar: #1f1f1f;
+      --claude-bg-card: #1f1f1f;
+      --claude-bg-popover: #303030;
+      --claude-bg-user: rgba(255, 255, 255, 0.075);
+      --claude-bg-code: #1f1f1f;
+      --claude-bg-code-bar: rgba(255, 255, 255, 0.04);
+      --claude-bg-inline-code: rgba(255, 255, 255, 0.075);
+      --claude-hover: rgba(255, 255, 255, 0.075);
+      --claude-selected: rgba(255, 255, 255, 0.15);
+
+      --claude-text: rgba(255, 255, 255, 0.93);
+      --claude-text-secondary: rgba(255, 255, 255, 0.57);
+      --claude-text-muted: rgba(255, 255, 255, 0.40);
+      --claude-border: rgba(255, 255, 255, 0.08);
+      --claude-border-strong: rgba(255, 255, 255, 0.16);
+      --claude-composer-shadow: 0 4px 20px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.10);
+      --claude-composer-shadow-focus: 0 4px 20px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.22);
+
+      /* Luminous Code Block Syntax Tokens (Dark) */
+      --claude-code-text: rgba(255, 255, 255, 0.93);
+      --claude-code-blue: #79c0ff;
+      --claude-code-green: #7ee787;
+      --claude-code-purple: #d2a8ff;
+      --claude-code-red: #ff7b72;
+      --claude-code-yellow: #ffa657;
+      --claude-code-teal: #56d4dd;
+      --claude-code-pink: #ff9bce;
+      --claude-code-grey: #8b949e;
+      --claude-code-citron: #e3b341;
+    }
+  } else if (themeMode == "auto") {
+    body.dark-theme,
+    html.dark-theme,
+    [data-theme="dark"],
+    .dark-theme {
+      --claude-bg: #191919;
+      --claude-bg-sidebar: #1f1f1f;
+      --claude-bg-card: #1f1f1f;
+      --claude-bg-popover: #303030;
+      --claude-bg-user: rgba(255, 255, 255, 0.075);
+      --claude-bg-code: #1f1f1f;
+      --claude-bg-code-bar: rgba(255, 255, 255, 0.04);
+      --claude-bg-inline-code: rgba(255, 255, 255, 0.075);
+      --claude-hover: rgba(255, 255, 255, 0.075);
+      --claude-selected: rgba(255, 255, 255, 0.15);
+
+      --claude-text: rgba(255, 255, 255, 0.93);
+      --claude-text-secondary: rgba(255, 255, 255, 0.57);
+      --claude-text-muted: rgba(255, 255, 255, 0.40);
+      --claude-border: rgba(255, 255, 255, 0.08);
+      --claude-border-strong: rgba(255, 255, 255, 0.16);
+      --claude-composer-shadow: 0 4px 20px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.10);
+      --claude-composer-shadow-focus: 0 4px 20px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.22);
+
+      /* Luminous Code Block Syntax Tokens (Dark) */
+      --claude-code-text: rgba(255, 255, 255, 0.93);
+      --claude-code-blue: #79c0ff;
+      --claude-code-green: #7ee787;
+      --claude-code-purple: #d2a8ff;
+      --claude-code-red: #ff7b72;
+      --claude-code-yellow: #ffa657;
+      --claude-code-teal: #56d4dd;
+      --claude-code-pink: #ff9bce;
+      --claude-code-grey: #8b949e;
+      --claude-code-citron: #e3b341;
+    }
+  }
+
+  /* ==========================================================================
+     2. MAP GEMINI MATERIAL / LUMINOUS TOKENS TO CLAUDE
+     ========================================================================== */
+
+  :root,
+  body,
+  .dark-theme {
+    --gem-sys-color--surface: var(--claude-bg) !important;
+    --gem-sys-color--surface-bright: var(--claude-bg-card) !important;
+    --gem-sys-color--outline-low: var(--claude-border) !important;
+    --gem-sys-color--surface-container: var(--claude-bg-sidebar) !important;
+    --gem-sys-color--surface-container-low: var(--claude-bg-sidebar) !important;
+    --gem-sys-color--surface-container-high: var(--claude-bg-card) !important;
+    --gem-sys-color--surface-container-highest: var(--claude-bg-card) !important;
+    --gem-sys-color--surface-container-lowest: var(--claude-bg) !important;
+    --gem-sys-color--on-surface: var(--claude-text) !important;
+    --gem-sys-color--on-surface-variant: var(--claude-text-secondary) !important;
+    --gem-sys-color--primary: var(--claude-clay) !important;
+    --gem-sys-color--on-primary: #ffffff !important;
+    --gem-sys-color--primary-container: var(--claude-clay-soft) !important;
+    --gem-sys-color--on-primary-container: var(--claude-clay) !important;
+    --gem-sys-color--secondary-container: var(--claude-selected) !important;
+    --gem-sys-color--on-secondary-container: var(--claude-text) !important;
+    --gem-sys-color--outline: var(--claude-border-strong) !important;
+    --gem-sys-color--outline-variant: var(--claude-border) !important;
+
+    --lumi-sys-color--surface: var(--claude-bg) !important;
+    --lumi-sys-color--surface-dim: var(--claude-bg-sidebar) !important;
+    --lumi-sys-color--surface-bright: var(--claude-bg-card) !important;
+    --lumi-sys-color--on-surface: var(--claude-text) !important;
+    --lumi-sys-color--on-surface-variant: var(--claude-text-secondary) !important;
+    --lumi-sys-color--on-surface-low: var(--claude-border-strong) !important;
+    --lumi-sys-color--code-background: var(--claude-bg-code) !important;
+    --lumi-sys-color--code-primary-text: var(--claude-code-text) !important;
+    --lumi-sys-color--code-blue-text: var(--claude-code-blue) !important;
+    --lumi-sys-color--code-green-text: var(--claude-code-green) !important;
+    --lumi-sys-color--code-purple-text: var(--claude-code-purple) !important;
+    --lumi-sys-color--code-red-text: var(--claude-code-red) !important;
+    --lumi-sys-color--code-yellow-text: var(--claude-code-yellow) !important;
+    --lumi-sys-color--code-turquoise-text: var(--claude-code-teal) !important;
+    --lumi-sys-color--code-pink-text: var(--claude-code-pink) !important;
+    --lumi-sys-color--code-grey-text: var(--claude-code-grey) !important;
+    --lumi-sys-color--code-citron-text: var(--claude-code-citron) !important;
+
+    --bard-color-surface: var(--claude-bg) !important;
+    --bard-color-surface-container: var(--claude-bg-sidebar) !important;
+    --bard-color-on-surface: var(--claude-text) !important;
+  }
+
+  /* ==========================================================================
+     3. GLOBAL SURFACE & TYPOGRAPHY
+     ========================================================================== */
+
+  html,
+  body,
+  bard-sidenav-container,
+  mat-sidenav-container,
+  mat-sidenav-content,
+  chat-window,
+  infinite-scroller.chat-history {
+    background-color: var(--claude-bg) !important;
+    color: var(--claude-text) !important;
+  }
+
+  if (proseFont == "system") {
+    body,
+    .markdown-main-panel,
+    .query-text,
+    .ql-editor,
+    [class*="gds-"]:not(mat-icon):not(pre):not(code):not(.code-container):not(.gds-code):not(.gds-extended-code),
+    .contextual-discovery-response-promotion,
+    .contextual-discovery-response-promotion *:not(mat-icon):not(pre):not(code),
+    elicitations,
+    elicitations *:not(mat-icon):not(pre):not(code),
+    .elicitations-container,
+    .elicitations-message,
+    .multi-suggestion-header-title,
+    li.suggestion-multi-suggestion,
+    [data-test-id="status-text"],
+    .processing-state-text {
+      font-family: var(--claude-font-sans) !important;
+    }
+  } else if (proseFont == "serif") {
+    body,
+    .query-text,
+    .ql-editor,
+    [class*="gds-"]:not(mat-icon):not(pre):not(code):not(.code-container):not(.gds-code):not(.gds-extended-code),
+    .contextual-discovery-response-promotion,
+    .contextual-discovery-response-promotion *:not(mat-icon):not(pre):not(code),
+    elicitations,
+    elicitations *:not(mat-icon):not(pre):not(code),
+    .elicitations-container,
+    .elicitations-message,
+    .multi-suggestion-header-title,
+    li.suggestion-multi-suggestion,
+    [data-test-id="status-text"],
+    .processing-state-text {
+      font-family: var(--claude-font-sans) !important;
+    }
+
+    .markdown-main-panel,
+    .markdown-main-panel p,
+    .markdown-main-panel li,
+    .markdown-main-panel blockquote {
+      font-family: var(--claude-font-serif) !important;
+    }
+  }
+
+  ::selection {
+    background: var(--claude-clay-selection) !important;
+  }
+
+  /* ==========================================================================
+     4. SIDEBAR (Single Border, Clean Chat Rows & Matched Scroll Gradients)
+     ========================================================================== */
+
+  bard-sidenav,
+  mat-sidenav {
+    background-color: var(--claude-bg-sidebar) !important;
+    border-right: 1px solid var(--claude-border) !important;
+  }
+
+  side-navigation-v2 {
+    background-color: var(--claude-bg-sidebar) !important;
+    border-right: none !important;
+  }
+
+  side-navigation-content,
+  .sidenav-with-history-container,
+  .side-nav-menu-container,
+  .overflow-container {
+    background-color: transparent !important;
+    border-right: none !important;
+  }
+
+  gem-nav-list-item[data-test-id="conversation"] {
+    background: transparent !important;
+    border: none !important;
+  }
+
+  conversations-list .mat-mdc-list-item,
+  conversations-list a.mdc-list-item,
+  conversations-list a.gem-nav-list-item,
+  .conversation {
+    border-radius: 8px !important;
+    min-height: 32px !important;
+    height: 32px !important;
+    margin-inline: 0 8px !important;
+    width: auto !important;
+    box-sizing: border-box !important;
+    font-size: 0.875rem !important;
+    color: var(--claude-text) !important;
+  }
+
+  conversations-list .mat-mdc-list-item:hover,
+  conversations-list a.mdc-list-item:hover,
+  .conversation:hover {
+    background-color: var(--claude-hover) !important;
+  }
+
+  conversations-list .mat-mdc-list-item.selected,
+  conversations-list a.mdc-list-item.selected,
+  conversations-list .mdc-list-item--activated,
+  .conversation.selected {
+    background-color: var(--claude-selected) !important;
+    color: var(--claude-text) !important;
+  }
+
+  bard-sidenav .mat-mdc-list-item .mdc-list-item__primary-text,
+  side-navigation-v2 .title-text {
+    color: var(--claude-text) !important;
+    font-size: 0.875rem !important;
+    font-family: var(--claude-font-sans) !important;
+  }
+
+  bard-sidenav .gds-sidenav-list .mat-icon {
+    color: var(--claude-text-secondary) !important;
+  }
+
+  bard-sidenav infinite-scroller .top-gradient-container,
+  bard-sidenav infinite-scroller .bottom-gradient-container {
+    background: transparent !important;
+  }
+
+  bard-sidenav infinite-scroller .top-gradient {
+    background: linear-gradient(to bottom, var(--claude-bg-sidebar) 0%, transparent 100%) !important;
+  }
+
+  bard-sidenav infinite-scroller .bottom-gradient {
+    background: linear-gradient(to top, var(--claude-bg-sidebar) 0%, transparent 100%) !important;
+  }
+
+  /* ==========================================================================
+     5. CONVERSATION COLUMN (Claude 48rem) & COMPACT USER BUBBLE (528px)
+     ========================================================================== */
+
+  .conversation-container {
+    max-width: 48rem !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  user-query {
+    margin-bottom: 12px !important;
+  }
+
+  user-query .user-query-container,
+  user-query-content .query-content,
+  user-query-content .query-bubble-anchor {
+    margin: 0 !important;
+  }
+
+  .user-query-bubble-with-background {
+    background-color: var(--claude-bg-user) !important;
+    color: var(--claude-text) !important;
+    border-radius: 12px !important;
+    padding: 12px 16px !important;
+    max-width: 528px !important;
+    width: fit-content !important;
+    box-shadow: none !important;
+  }
+
+  .user-query-bubble-with-background .query-text,
+  .user-query-bubble-with-background .query-text.gds-body-l {
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 0.9375rem !important;
+    line-height: 1.45 !important;
+  }
+
+  .user-query-bubble-with-background .query-text-line {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.45 !important;
+  }
+
+  .user-query-bubble-with-background .query-text-line + .query-text-line {
+    margin-top: 2px !important;
+  }
+
+  .user-query-bubble-with-background .query-bullet-list,
+  .user-query-bubble-with-background .query-numbered-list {
+    margin: 4px 0 !important;
+    padding-left: 1.75rem !important;
+  }
+
+  .user-query-bubble-with-background .query-text-link {
+    color: var(--claude-text) !important;
+    text-decoration: underline !important;
+  }
+
+  /* ==========================================================================
+     6. PROSE, HEADINGS, LISTS, INLINE CODE & BLOCKQUOTES (Claude Prose)
+     ========================================================================== */
+
+  .markdown-main-panel {
+    color: var(--claude-text) !important;
+    font-size: 0.9375rem !important;
+    line-height: 1.5 !important;
+  }
+
+  .markdown-main-panel h1,
+  .markdown-main-panel h2 {
+    font-size: 1.125em !important;
+    line-height: 1.35 !important;
+    font-weight: 600 !important;
+    margin-top: 1.5em !important;
+    margin-bottom: 0.5em !important;
+    color: var(--claude-text) !important;
+  }
+
+  .markdown-main-panel h3,
+  .markdown-main-panel h4 {
+    font-size: 1em !important;
+    line-height: 1.45 !important;
+    font-weight: 600 !important;
+    margin-top: 1.25em !important;
+    margin-bottom: 0.45em !important;
+    color: var(--claude-text) !important;
+  }
+
+  .markdown-main-panel > :first-child {
+    margin-top: 0 !important;
+  }
+
+  .markdown-main-panel p {
+    margin-top: 0 !important;
+    margin-bottom: 0.75em !important;
+    line-height: 1.5 !important;
+  }
+
+  .markdown-main-panel ul,
+  .markdown-main-panel ol {
+    padding-left: 1.75rem !important;
+    margin-top: 0 !important;
+    margin-bottom: 0.75em !important;
+  }
+
+  .markdown-main-panel li + li {
+    margin-top: 0.5rem !important;
+  }
+
+  .markdown-main-panel li > p {
+    margin-bottom: 0.25em !important;
+  }
+
+  .markdown-main-panel a {
+    color: var(--claude-text) !important;
+    text-decoration: underline !important;
+    text-underline-offset: 2px !important;
+    text-decoration-color: var(--claude-text-muted) !important;
+  }
+
+  .markdown-main-panel code:not(pre code) {
+    font-family: var(--claude-font-mono) !important;
+    color: var(--claude-text) !important;
+    background-color: var(--claude-bg-inline-code) !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 1px 4px !important;
+    font-size: 0.9em !important;
+    line-height: 1 !important;
+  }
+
+  .markdown-main-panel blockquote {
+    border-left: 2px solid var(--claude-border-strong) !important;
+    padding-left: 0.5rem !important;
+    margin: 0.75em 0 !important;
+    color: var(--claude-text-secondary) !important;
+  }
+
+  .markdown-main-panel table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+    font-size: 0.875rem !important;
+  }
+
+  .markdown-main-panel th,
+  .markdown-main-panel td {
+    border-bottom: 1px solid var(--claude-border) !important;
+    padding: 8px 12px !important;
+  }
+
+  .markdown-main-panel th {
+    font-weight: 600 !important;
+    color: var(--claude-text) !important;
+  }
+
+  /* ==========================================================================
+     6B. THINKING / REASONING BLOCK (spark-thinking-steps -> claude TurnStatus)
+     ========================================================================== */
+
+  optimistic-steering-thinking {
+    display: block !important;
+    margin-top: -4px !important;
+    margin-bottom: 8px !important;
+  }
+
+  optimistic-steering-thinking .thinking-header {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    color: var(--claude-text-secondary) !important;
+    font-family: var(--claude-font-sans) !important;
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+    padding: 4px 0 !important;
+  }
+
+  optimistic-steering-thinking .thinking-header .gds-body-l {
+    font-family: var(--claude-font-sans) !important;
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+    color: inherit !important;
+  }
+
+  optimistic-steering-thinking .thinking-dots-animation {
+    width: 18px !important;
+    height: 18px !important;
+    color: var(--claude-text-secondary) !important;
+  }
+
+  optimistic-steering-thinking svg path {
+    fill: currentColor !important;
+  }
+
+  spark-thinking-steps {
+    display: block !important;
+    margin-top: -4px !important;
+    margin-bottom: 8px !important;
+    padding: 0 !important;
+  }
+
+  spark-thinking-steps .spark-thinking-container {
+    background-color: transparent !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  spark-thinking-steps .thinking-header {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    background-color: transparent !important;
+    color: var(--claude-text-secondary) !important;
+    font-family: var(--claude-font-sans) !important;
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
+    line-height: 1.25rem !important;
+    border-radius: 8px !important;
+    padding: 4px 0 !important;
+    margin: 0 !important;
+    min-height: 2rem !important;
+    box-sizing: border-box !important;
+  }
+
+  spark-thinking-steps .thinking-header:hover {
+    background-color: var(--claude-hover) !important;
+    color: var(--claude-text) !important;
+  }
+
+  spark-thinking-steps .thinking-header .gds-body-l {
+    font-family: var(--claude-font-sans) !important;
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
+    line-height: 1.25rem !important;
+    color: inherit !important;
+  }
+
+  /* Preserve Luminous Symbols icon font so chevron_right and check_circle render */
+  spark-thinking-steps gem-icon,
+  spark-thinking-steps mat-icon.lumi-symbols {
+    font-family: "Luminous Symbols" !important;
+    color: var(--claude-text-secondary) !important;
+    font-size: 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+    line-height: 18px !important;
+  }
+
+  spark-thinking-steps .thinking-collapsible.collapsed,
+  spark-thinking-steps .thinking-collapsible[aria-hidden="true"] {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  spark-thinking-steps .thinking-collapsible:not(.collapsed)[aria-hidden="false"] {
+    background-color: transparent !important;
+    border: none !important;
+    padding: 4px 0 6px 0 !important;
+    margin: 2px 0 6px 0 !important;
+  }
+
+  spark-thinking-steps .v2-scroll,
+  spark-thinking-steps .steps-list {
+    background-color: transparent !important;
+  }
+
+  spark-thinking-steps .step-row .step-text,
+  spark-thinking-steps .step-row .step-text.gds-body-l {
+    font-family: var(--claude-font-sans) !important;
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
+    line-height: 1.25rem !important;
+    color: var(--claude-text-secondary) !important;
+    padding-block: 4px !important;
+  }
+
+  spark-thinking-steps .step-marker .vert-connector {
+    background-color: var(--claude-border-strong) !important;
+  }
+
+  [data-test-id="status-container"],
+  .processing-state-agent-working-header {
+    margin-top: 8px !important;
+  }
+
+  [data-test-id="status-container"] [data-test-id="status-text"],
+  .processing-state-agent-working-header .processing-state-text {
+    font-family: var(--claude-font-sans) !important;
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+    font-weight: 400 !important;
+    color: var(--claude-text-secondary) !important;
+  }
+
+  [data-test-id="status-container"] [data-test-id="status-icon"] mat-icon {
+    color: var(--claude-text-secondary) !important;
+  }
+
+  /* ==========================================================================
+     7. CODE BLOCKS (Claude Headerless 8px Box + Floating Copy Controls)
+     ========================================================================== */
+
+  .enable-extended-and-xl-grid response-element[class~="md-has-block-component"]:has(code-block),
+  response-element[class~="md-has-block-component"]:has(code-block) {
+    max-width: 708px !important;
+    padding-inline: 0 !important;
+  }
+
+  code-block,
+  code-block.enable-luminous-code-block .code-block,
+  code-block .code-block {
+    width: 100% !important;
+    margin: 12px 0 !important;
+    margin-inline: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  code-block.enable-luminous-code-block .formatted-code-block-internal-container,
+  code-block .formatted-code-block-internal-container {
+    position: relative !important;
+    background-color: var(--claude-bg-code) !important;
+    border: 1px solid var(--claude-border) !important;
+    border-radius: 8px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Float copy/download controls in top-right on hover, matching Claude's headerless code block */
+  code-block.enable-luminous-code-block .code-block-decoration.header,
+  code-block.enable-luminous-code-block .code-block-decoration.header-formatted,
+  code-block .code-block-decoration.header,
+  code-block .code-block-decoration.header-formatted {
+    position: absolute !important;
+    top: 6px !important;
+    right: 6px !important;
+    left: auto !important;
+    width: auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: transparent !important;
+    border: none !important;
+    z-index: 2 !important;
+    opacity: 0 !important;
+    transition: opacity 0.15s ease !important;
+  }
+
+  code-block .formatted-code-block-internal-container:hover .code-block-decoration,
+  code-block .formatted-code-block-internal-container:focus-within .code-block-decoration {
+    opacity: 1 !important;
+  }
+
+  code-block .code-block-decoration.header-formatted > span {
+    display: none !important;
+  }
+
+  code-block .code-block-decoration.header-formatted mat-icon {
+    color: var(--claude-text-secondary) !important;
+  }
+
+  code-block pre,
+  code-block pre code,
+  code-block pre code span,
+  code-block .code-container,
+  code-immersive-panel pre,
+  code-immersive-panel pre code,
+  immersive-panel pre,
+  immersive-panel pre code {
+    font-family: var(--claude-font-mono) !important;
+  }
+
+  code-block pre {
+    background-color: transparent !important;
+    margin: 0 !important;
+  }
+
+  code-block.enable-luminous-code-block pre code.formatted,
+  code-block.enable-luminous-code-block pre code.code-container,
+  code-block pre code.formatted,
+  code-block pre code.code-container,
+  code-block [data-test-id="code-content"] {
+    box-sizing: border-box !important;
+    background-color: transparent !important;
+    font-size: 0.875rem !important;
+    line-height: 1.625 !important;
+    padding: 14px !important;
+    padding-inline: 14px !important;
+  }
+
+  /* ==========================================================================
+     8. COMPOSER (Claude 14px Card, Clean Padding & Stylus-Safe Selectors)
+     ========================================================================== */
+
+  .input-area-container {
+    background: transparent !important;
+  }
+
+  .bottom-container {
+    background: var(--claude-bg) !important;
+  }
+
+  input-area-v2,
+  input-area-v2[class~="lm-input-redesign"],
+  input-area-v2[class~="ui-improvements-phase-1"],
+  input-area-v2[class~="discovery-feed-theme"] {
+    max-width: 48rem !important;
+    width: calc(100% - 24px) !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    background-color: var(--claude-bg-card) !important;
+    border: none !important;
+    border-radius: 14px !important;
+    box-shadow: var(--claude-composer-shadow) !important;
+    overflow: hidden !important;
+  }
+
+  input-area-v2:focus-within,
+  input-area-v2[class~="lm-input-redesign"]:focus-within {
+    box-shadow: var(--claude-composer-shadow-focus) !important;
+  }
+
+  input-area-v2 .input-area,
+  input-area-v2 fieldset.input-area-fieldset,
+  input-area-v2 .text-input-field,
+  input-area-v2 .text-input-field-main-area,
+  input-area-v2 input-container,
+  input-area-v2 rich-textarea {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  input-area-v2 .ql-editor,
+  input-area-v2 .ql-editor p {
+    font-family: var(--claude-font-sans) !important;
+    font-size: 0.9375rem !important;
+    line-height: 1.5 !important;
+    color: var(--claude-text) !important;
+    caret-color: var(--claude-text) !important;
+  }
+
+  input-area-v2 .ql-editor.ql-blank::before {
+    font-family: var(--claude-font-sans) !important;
+    font-size: 0.9375rem !important;
+    font-style: normal !important;
+    color: var(--claude-text-muted) !important;
+  }
+
+  button.send-button:not([disabled]),
+  [aria-label="Send message"]:not([disabled]) {
+    background-color: var(--claude-clay) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+  }
+
+  button.send-button:not([disabled]):hover,
+  [aria-label="Send message"]:not([disabled]):hover {
+    background-color: var(--claude-clay-hover) !important;
+  }
+
+  button.send-button:not([disabled]) mat-icon,
+  [aria-label="Send message"]:not([disabled]) mat-icon {
+    color: #ffffff !important;
+  }
+
+  /* ==========================================================================
+     9. MENUS & CANVAS PANEL
+     ========================================================================== */
+
+  .mat-mdc-menu-panel,
+  .mat-mdc-dialog-surface,
+  .mdc-menu-surface {
+    background-color: var(--claude-bg-popover, var(--claude-bg-card)) !important;
+    border-color: var(--claude-border) !important;
+  }
+
+  immersive-panel,
+  code-immersive-panel,
+  generated-file-senna-preview .senna-preview-container {
+    background-color: var(--claude-bg-code) !important;
+    border: 1px solid var(--claude-border) !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+  }
+
+  generated-file-senna-preview .senna-preview-container .title-container {
+    background-color: var(--claude-bg-code) !important;
+    border-bottom: 1px solid var(--claude-border) !important;
+    padding: 10px 14px !important;
+  }
+
+  generated-file-senna-preview .senna-preview-container .title {
+    font-family: var(--claude-font-sans) !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    color: var(--claude-text) !important;
+  }
+
+  generated-file-senna-preview .senna-preview-container .content {
+    background-color: var(--claude-bg-code) !important;
+  }
+
+  immersive-panel pre,
+  code-immersive-panel pre,
+  generated-file-senna-preview .senna-preview-container pre.text-content {
+    background-color: transparent !important;
+    font-family: var(--claude-font-mono) !important;
+    font-size: 0.875rem !important;
+    line-height: 1.625 !important;
+    color: var(--claude-text) !important;
+    padding: 14px !important;
+    margin: 0 !important;
+  }
+
+  .chip-lr {
+    width: 22rem !important;
+    max-width: 100% !important;
+    padding: 12px 14px !important;
+    gap: 2px 12px !important;
+    background: var(--claude-bg-card) !important;
+    border: 1px solid var(--claude-border) !important;
+    border-radius: 12px !important;
+    color: var(--claude-text) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
+  }
+
+  .chip-lr:hover {
+    background: var(--claude-bg-sidebar) !important;
+    border-color: var(--claude-border-strong) !important;
+  }
+
+  .chip-lr .file-icon-lr {
+    width: 32px !important;
+    height: 32px !important;
+    padding: 6px !important;
+    box-sizing: border-box !important;
+    background: var(--claude-hover) !important;
+    border-radius: 8px !important;
+  }
+
+  .chip-lr .file-name-lr {
+    color: var(--claude-text) !important;
+    font-family: var(--claude-font-sans) !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    line-height: 1.25rem !important;
+  }
+
+  .chip-lr .file-type-lr {
+    color: var(--claude-text-secondary) !important;
+    font-family: var(--claude-font-sans) !important;
+    font-size: 0.75rem !important;
+    line-height: 1rem !important;
+  }
+
+  .chip-lr .open-button button,
+  .chip-lr .download-button button {
+    background-color: transparent !important;
+    color: var(--claude-text-secondary) !important;
+    border: 1px solid var(--claude-border) !important;
+    border-radius: 8px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 0 10px !important;
+    font-size: 0.8125rem !important;
+  }
+
+  .chip-lr .open-button button:hover,
+  .chip-lr .download-button button:hover {
+    background-color: var(--claude-hover) !important;
+    color: var(--claude-text) !important;
+    border-color: var(--claude-border-strong) !important;
+  }
+
+  /* ==========================================================================
+     10. EXPLORE FURTHER (elicitations)
+     ========================================================================== */
+
+  elicitations .elicitations-message,
+  elicitations .elicitations-message.gds-headline-s {
+    font-size: 0.9375rem !important;
+    line-height: 1.4 !important;
+    font-weight: 500 !important;
+    color: var(--claude-text-secondary) !important;
+    margin-bottom: 8px !important;
+  }
+
+  elicitations button.elicitation-item {
+    background-color: var(--claude-bg-card) !important;
+    border: 1px solid var(--claude-border) !important;
+    border-radius: 10px !important;
+    color: var(--claude-text-secondary) !important;
+    padding: 8px 12px !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+  }
+
+  elicitations button.elicitation-item:hover {
+    background-color: var(--claude-hover) !important;
+    border-color: var(--claude-border-strong) !important;
+    color: var(--claude-text) !important;
+  }
+
+  elicitations button.elicitation-item .elicitation-label {
+    font-size: 0.875rem !important;
+    line-height: 1.35 !important;
+    color: inherit !important;
+  }
+
+  elicitations button.elicitation-item mat-icon.lumi-symbols {
+    font-family: "Luminous Symbols" !important;
+    color: var(--claude-text-muted) !important;
+  }
+
+  /* ==========================================================================
+     11. TABLES, DIVIDERS & SCROLLBARS
+     ========================================================================== */
+
+  table-block .table-block,
+  table-block .table-content {
+    background-color: transparent !important;
+  }
+
+  table-block .table-footer {
+    background-color: transparent !important;
+    border-top: 1px solid var(--claude-border) !important;
+    min-height: 40px !important;
+  }
+
+  .markdown-main-panel hr {
+    border: none !important;
+    border-top: 1px solid var(--claude-border) !important;
+    margin: 1.25rem 0 !important;
+  }
+
+  html,
+  infinite-scroller,
+  code-block code {
+    scrollbar-width: thin;
+    scrollbar-color: var(--claude-border-strong) transparent;
+  }
+}

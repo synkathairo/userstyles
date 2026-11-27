@@ -1,0 +1,907 @@
+/* ==UserStyle==
+@name           Gemini - Grok theme
+@namespace      github.com/synkathairo/userstyles
+@version        3.6.1
+@description    Theme to make gemini.google.com resemble grok.com, rebuilt from MHTML snapshots
+@preprocessor   stylus
+@var select     themeMode   "Color Mode"  ["auto:Auto (Follow Gemini)", "light:Force Light", "dark:Force Dark"]
+@author         synkathairo (https://github.com/synkathairo)
+@updateURL      https://raw.githubusercontent.com/synkathairo/userstyles/refs/heads/master/gemini/gemini-grok-theme.user.css
+==/UserStyle== */
+
+@-moz-document domain("gemini.google.com") {
+
+  /* ==========================================================================
+     1. GROK EXACT DESIGN TOKENS (Extracted from grok.com MHTML)
+     ========================================================================== */
+
+  :root {
+    --grok-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --grok-font-mono: "X Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+    /* Grok Light Mode (--surface-base: #f9f8f7, --surface-l2: #eae8e6) */
+    --grok-bg: #f9f8f7;
+    --grok-bg-sidebar: #f9f8f7;
+    --grok-bg-l1: #f3f2f0;
+    --grok-bg-l2: #eae8e6;
+    --grok-bg-elevated: #ffffff;
+    --grok-bg-code: #f3f2f0;
+    --grok-bg-code-bar: #eae8e6;
+    --grok-bg-inline-code: rgba(0, 0, 0, 0.05);
+    --grok-hover: rgba(0, 0, 0, 0.04);
+    --grok-selected: rgba(0, 0, 0, 0.08);
+
+    --grok-text: #050505;
+    --grok-text-muted: #636363;
+    --grok-border: #e6e5e3;
+    --grok-border-strong: rgba(0, 0, 0, 0.14);
+
+    --grok-accent: #050505;
+    --grok-accent-hover: #27272a;
+    --grok-on-accent: #ffffff;
+    --grok-accent-soft: rgba(0, 0, 0, 0.06);
+    --grok-selection: rgba(0, 0, 0, 0.14);
+
+    --grok-composer-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 8px 12px rgba(0, 0, 0, 0.04);
+    --grok-composer-shadow-focus: 0 2px 8px rgba(0, 0, 0, 0.08), 0 8px 16px rgba(0, 0, 0, 0.06);
+
+    /* Luminous Code Block Syntax Tokens (Light) */
+    --grok-code-text: #050505;
+    --grok-code-blue: #0550ae;
+    --grok-code-green: #116329;
+    --grok-code-purple: #6639ba;
+    --grok-code-red: #cf222e;
+    --grok-code-yellow: #9a6700;
+    --grok-code-teal: #0969da;
+    --grok-code-pink: #bf3989;
+    --grok-code-grey: #6e7781;
+    --grok-code-citron: #7d6b00;
+  }
+
+  if (themeMode == "dark") {
+    :root {
+      /* Grok Dark Mode (.grok-vx5nx5: --grok-canvas #1e1d1d, --grok-pane #282726, --grok-elevated #191919) */
+      --grok-bg: #1e1d1d;
+      --grok-bg-sidebar: #1e1d1d;
+      --grok-bg-l1: #282726;
+      --grok-bg-l2: #282726;
+      --grok-bg-elevated: #282726;
+      --grok-bg-code: #191919;
+      --grok-bg-code-bar: #191919;
+      --grok-bg-inline-code: rgba(255, 255, 255, 0.08);
+      --grok-hover: rgba(255, 255, 255, 0.06);
+      --grok-selected: rgba(255, 255, 255, 0.12);
+
+      --grok-text: #ffffff;
+      --grok-text-muted: #9e9e9e;
+      --grok-border: #383836;
+      --grok-border-strong: rgba(255, 255, 255, 0.16);
+
+      --grok-accent: #ffffff;
+      --grok-accent-hover: #e4e4e7;
+      --grok-on-accent: #1e1d1d;
+      --grok-accent-soft: rgba(255, 255, 255, 0.10);
+      --grok-selection: rgba(255, 255, 255, 0.20);
+
+      --grok-composer-shadow: 0 2px 6px rgba(0, 0, 0, 0.18), 0 8px 12px rgba(0, 0, 0, 0.14);
+      --grok-composer-shadow-focus: 0 2px 8px rgba(0, 0, 0, 0.28), 0 8px 16px rgba(0, 0, 0, 0.20);
+
+      /* Luminous Code Block Syntax Tokens (Dark) */
+      --grok-code-text: #ffffff;
+      --grok-code-blue: #79c0ff;
+      --grok-code-green: #7ee787;
+      --grok-code-purple: #d2a8ff;
+      --grok-code-red: #ff7b72;
+      --grok-code-yellow: #ffa657;
+      --grok-code-teal: #56d4dd;
+      --grok-code-pink: #ff9bce;
+      --grok-code-grey: #8b949e;
+      --grok-code-citron: #e3b341;
+    }
+  } else if (themeMode == "auto") {
+    body.dark-theme,
+    html.dark-theme,
+    [data-theme="dark"],
+    .dark-theme {
+      /* Grok Dark Mode (.grok-vx5nx5: --grok-canvas #1e1d1d, --grok-pane #282726, --grok-elevated #191919) */
+      --grok-bg: #1e1d1d;
+      --grok-bg-sidebar: #1e1d1d;
+      --grok-bg-l1: #282726;
+      --grok-bg-l2: #282726;
+      --grok-bg-elevated: #282726;
+      --grok-bg-code: #191919;
+      --grok-bg-code-bar: #191919;
+      --grok-bg-inline-code: rgba(255, 255, 255, 0.08);
+      --grok-hover: rgba(255, 255, 255, 0.06);
+      --grok-selected: rgba(255, 255, 255, 0.12);
+
+      --grok-text: #ffffff;
+      --grok-text-muted: #9e9e9e;
+      --grok-border: #383836;
+      --grok-border-strong: rgba(255, 255, 255, 0.16);
+
+      --grok-accent: #ffffff;
+      --grok-accent-hover: #e4e4e7;
+      --grok-on-accent: #1e1d1d;
+      --grok-accent-soft: rgba(255, 255, 255, 0.10);
+      --grok-selection: rgba(255, 255, 255, 0.20);
+
+      --grok-composer-shadow: 0 2px 6px rgba(0, 0, 0, 0.18), 0 8px 12px rgba(0, 0, 0, 0.14);
+      --grok-composer-shadow-focus: 0 2px 8px rgba(0, 0, 0, 0.28), 0 8px 16px rgba(0, 0, 0, 0.20);
+
+      /* Luminous Code Block Syntax Tokens (Dark) */
+      --grok-code-text: #ffffff;
+      --grok-code-blue: #79c0ff;
+      --grok-code-green: #7ee787;
+      --grok-code-purple: #d2a8ff;
+      --grok-code-red: #ff7b72;
+      --grok-code-yellow: #ffa657;
+      --grok-code-teal: #56d4dd;
+      --grok-code-pink: #ff9bce;
+      --grok-code-grey: #8b949e;
+      --grok-code-citron: #e3b341;
+    }
+  }
+
+  /* ==========================================================================
+     2. MAP GEMINI MATERIAL / LUMINOUS TOKENS TO GROK
+     ========================================================================== */
+
+  :root,
+  body,
+  .dark-theme {
+    --gem-sys-color--surface: var(--grok-bg) !important;
+    --gem-sys-color--surface-bright: var(--grok-bg-elevated) !important;
+    --gem-sys-color--outline-low: var(--grok-border) !important;
+    --gem-sys-color--surface-container: var(--grok-bg-sidebar) !important;
+    --gem-sys-color--surface-container-low: var(--grok-bg-sidebar) !important;
+    --gem-sys-color--surface-container-high: var(--grok-bg-l1) !important;
+    --gem-sys-color--surface-container-highest: var(--grok-bg-l2) !important;
+    --gem-sys-color--surface-container-lowest: var(--grok-bg) !important;
+    --gem-sys-color--on-surface: var(--grok-text) !important;
+    --gem-sys-color--on-surface-variant: var(--grok-text-muted) !important;
+    --gem-sys-color--primary: var(--grok-accent) !important;
+    --gem-sys-color--on-primary: var(--grok-on-accent) !important;
+    --gem-sys-color--primary-container: var(--grok-accent-soft) !important;
+    --gem-sys-color--on-primary-container: var(--grok-text) !important;
+    --gem-sys-color--secondary-container: var(--grok-selected) !important;
+    --gem-sys-color--on-secondary-container: var(--grok-text) !important;
+    --gem-sys-color--outline: var(--grok-border-strong) !important;
+    --gem-sys-color--outline-variant: var(--grok-border) !important;
+
+    --lumi-sys-color--surface: var(--grok-bg) !important;
+    --lumi-sys-color--surface-dim: var(--grok-bg-l1) !important;
+    --lumi-sys-color--surface-bright: var(--grok-bg-elevated) !important;
+    --lumi-sys-color--on-surface: var(--grok-text) !important;
+    --lumi-sys-color--on-surface-variant: var(--grok-text-muted) !important;
+    --lumi-sys-color--on-surface-low: var(--grok-border-strong) !important;
+    --lumi-sys-color--code-background: var(--grok-bg-code) !important;
+    --lumi-sys-color--code-primary-text: var(--grok-code-text) !important;
+    --lumi-sys-color--code-blue-text: var(--grok-code-blue) !important;
+    --lumi-sys-color--code-green-text: var(--grok-code-green) !important;
+    --lumi-sys-color--code-purple-text: var(--grok-code-purple) !important;
+    --lumi-sys-color--code-red-text: var(--grok-code-red) !important;
+    --lumi-sys-color--code-yellow-text: var(--grok-code-yellow) !important;
+    --lumi-sys-color--code-turquoise-text: var(--grok-code-teal) !important;
+    --lumi-sys-color--code-pink-text: var(--grok-code-pink) !important;
+    --lumi-sys-color--code-grey-text: var(--grok-code-grey) !important;
+    --lumi-sys-color--code-citron-text: var(--grok-code-citron) !important;
+
+    --bard-color-surface: var(--grok-bg) !important;
+    --bard-color-surface-container: var(--grok-bg-sidebar) !important;
+    --bard-color-on-surface: var(--grok-text) !important;
+  }
+
+  /* ==========================================================================
+     3. GLOBAL SURFACE & GROK 15px / 24px TYPOGRAPHY
+     ========================================================================== */
+
+  html,
+  body,
+  bard-sidenav-container,
+  mat-sidenav-container,
+  mat-sidenav-content,
+  chat-window,
+  infinite-scroller.chat-history {
+    background-color: var(--grok-bg) !important;
+    color: var(--grok-text) !important;
+    font-family: var(--grok-font-sans) !important;
+  }
+
+  .markdown-main-panel,
+  .query-text,
+  .ql-editor,
+  [class*="gds-"]:not(mat-icon):not(pre):not(code):not(.code-container):not(.gds-code):not(.gds-extended-code),
+  .contextual-discovery-response-promotion,
+  .contextual-discovery-response-promotion *:not(mat-icon):not(pre):not(code),
+  elicitations,
+  elicitations *:not(mat-icon):not(pre):not(code),
+  .elicitations-container,
+  .elicitations-message,
+  .multi-suggestion-header-title,
+  li.suggestion-multi-suggestion,
+  [data-test-id="status-text"],
+  .processing-state-text {
+    font-family: var(--grok-font-sans) !important;
+  }
+
+  ::selection {
+    background: var(--grok-selection) !important;
+  }
+
+  /* ==========================================================================
+     4. SIDEBAR (Grok Compact Rail & Clean Chat List)
+     ========================================================================== */
+
+  bard-sidenav,
+  mat-sidenav {
+    background-color: var(--grok-bg-sidebar) !important;
+    border-right: 1px solid var(--grok-border) !important;
+  }
+
+  side-navigation-v2 {
+    background-color: var(--grok-bg-sidebar) !important;
+    border-right: none !important;
+  }
+
+  side-navigation-content,
+  .sidenav-with-history-container,
+  .side-nav-menu-container,
+  .overflow-container {
+    background-color: transparent !important;
+    border-right: none !important;
+  }
+
+  gem-nav-list-item[data-test-id="conversation"] {
+    background: transparent !important;
+    border: none !important;
+  }
+
+  conversations-list .mat-mdc-list-item,
+  conversations-list a.mdc-list-item,
+  conversations-list a.gem-nav-list-item,
+  .conversation {
+    border-radius: 12px !important;
+    min-height: 34px !important;
+    margin-inline: 0 8px !important;
+    width: auto !important;
+    box-sizing: border-box !important;
+    font-size: 13.5px !important;
+    color: var(--grok-text) !important;
+  }
+
+  conversations-list .mat-mdc-list-item:hover,
+  conversations-list a.mdc-list-item:hover,
+  .conversation:hover {
+    background-color: var(--grok-hover) !important;
+  }
+
+  conversations-list .mat-mdc-list-item.selected,
+  conversations-list a.mdc-list-item.selected,
+  conversations-list .mdc-list-item--activated,
+  .conversation.selected {
+    background-color: var(--grok-selected) !important;
+    color: var(--grok-text) !important;
+  }
+
+  bard-sidenav .mat-mdc-list-item .mdc-list-item__primary-text,
+  side-navigation-v2 .title-text {
+    color: var(--grok-text) !important;
+    font-size: 13.5px !important;
+    font-family: var(--grok-font-sans) !important;
+  }
+
+  bard-sidenav .gds-sidenav-list .mat-icon,
+  side-navigation-v2 .gds-sidenav-list .mat-icon {
+    color: var(--grok-text-muted) !important;
+  }
+
+  bard-sidenav infinite-scroller .top-gradient-container,
+  bard-sidenav infinite-scroller .bottom-gradient-container {
+    background: transparent !important;
+  }
+
+  bard-sidenav infinite-scroller .top-gradient {
+    background: linear-gradient(to bottom, var(--grok-bg-sidebar) 0%, transparent 100%) !important;
+  }
+
+  bard-sidenav infinite-scroller .bottom-gradient {
+    background: linear-gradient(to top, var(--grok-bg-sidebar) 0%, transparent 100%) !important;
+  }
+
+  /* ==========================================================================
+     5. CONVERSATION WIDTH (Grok 44rem) & COMPACT USER BUBBLE (584px)
+     ========================================================================== */
+
+  .conversation-container {
+    max-width: 44rem !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  user-query {
+    margin-bottom: 12px !important;
+  }
+
+  user-query .user-query-container,
+  user-query-content .query-content,
+  user-query-content .query-bubble-anchor {
+    margin: 0 !important;
+  }
+
+  .user-query-bubble-with-background {
+    background-color: var(--grok-bg-inline-code) !important;
+    color: var(--grok-text) !important;
+    border: none !important;
+    border-radius: 24px !important;
+    padding: 12px 16px !important;
+    max-width: 80% !important;
+    width: fit-content !important;
+    box-shadow: none !important;
+  }
+
+  .user-query-bubble-with-background .query-text,
+  .user-query-bubble-with-background .query-text.gds-body-l {
+    font-size: 15px !important;
+    line-height: 22px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .user-query-bubble-with-background .query-text-line {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 15px !important;
+    line-height: 22px !important;
+  }
+
+  .user-query-bubble-with-background .query-text-line + .query-text-line {
+    margin-top: 2px !important;
+  }
+
+  .user-query-bubble-with-background .query-bullet-list,
+  .user-query-bubble-with-background .query-numbered-list {
+    margin: 4px 0 !important;
+    padding-left: 1.25rem !important;
+  }
+
+  .user-query-bubble-with-background .query-text-link {
+    color: var(--grok-text) !important;
+    text-decoration: underline !important;
+  }
+
+  /* ==========================================================================
+     6. ASSISTANT PROSE, HEADINGS, INLINE CODE & TABLES
+     ========================================================================== */
+
+  .markdown-main-panel {
+    font-size: 15px !important;
+    line-height: 24px !important;
+    color: var(--grok-text) !important;
+  }
+
+  .markdown-main-panel p,
+  .markdown-main-panel li {
+    font-size: 15px !important;
+    line-height: 24px !important;
+  }
+
+  .markdown-main-panel h1 {
+    font-size: 1.5em !important;
+    font-weight: 650 !important;
+    line-height: 1.3 !important;
+  }
+
+  .markdown-main-panel h2 {
+    font-size: 1.35em !important;
+    font-weight: 650 !important;
+    line-height: 1.3 !important;
+  }
+
+  .markdown-main-panel h3,
+  .markdown-main-panel h4 {
+    font-size: 1.1em !important;
+    font-weight: 650 !important;
+    line-height: 1.3 !important;
+  }
+
+  .markdown-main-panel a {
+    color: var(--grok-text) !important;
+    text-decoration: underline !important;
+    text-underline-offset: 2px !important;
+    text-decoration-color: var(--grok-text-muted) !important;
+  }
+
+  .markdown-main-panel code:not(pre code) {
+    font-family: var(--grok-font-mono) !important;
+    color: var(--grok-text) !important;
+    background-color: var(--grok-bg-inline-code) !important;
+    border: none !important;
+    border-radius: 5px !important;
+    padding: 1px 5px !important;
+    font-size: 0.875em !important;
+  }
+
+  .markdown-main-panel blockquote {
+    border-left: 2px solid var(--grok-border-strong) !important;
+    color: var(--grok-text-muted) !important;
+  }
+
+  .markdown-main-panel table {
+    border-collapse: collapse !important;
+    font-size: 14px !important;
+  }
+
+  .markdown-main-panel th,
+  .markdown-main-panel td {
+    border-bottom: 1px solid var(--grok-border) !important;
+    padding: 8px 12px !important;
+  }
+
+  /* ==========================================================================
+     6B. THINKING BLOCK & STATUS HEADER (Grok Trace Style)
+     ========================================================================== */
+
+  optimistic-steering-thinking {
+    display: block !important;
+    margin-top: -4px !important;
+    margin-bottom: 8px !important;
+  }
+
+  optimistic-steering-thinking .thinking-header {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    color: var(--grok-text-muted) !important;
+    font-family: var(--grok-font-sans) !important;
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+    padding: 4px 0 !important;
+  }
+
+  optimistic-steering-thinking .thinking-header .gds-body-l {
+    font-family: var(--grok-font-sans) !important;
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+    color: inherit !important;
+  }
+
+  optimistic-steering-thinking .thinking-dots-animation {
+    width: 18px !important;
+    height: 18px !important;
+    color: var(--grok-text-muted) !important;
+  }
+
+  optimistic-steering-thinking svg path {
+    fill: currentColor !important;
+  }
+
+  spark-thinking-steps {
+    display: block !important;
+    margin-top: -4px !important;
+    margin-bottom: 8px !important;
+    padding: 0 !important;
+  }
+
+  spark-thinking-steps .spark-thinking-container {
+    background-color: transparent !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  spark-thinking-steps .thinking-header {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    background-color: transparent !important;
+    color: var(--grok-text-muted) !important;
+    font-family: var(--grok-font-sans) !important;
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
+    line-height: 1.25rem !important;
+    border-radius: 8px !important;
+    padding: 4px 0 !important;
+    margin: 0 !important;
+    min-height: 2rem !important;
+  }
+
+  spark-thinking-steps .thinking-header:hover {
+    background-color: var(--grok-hover) !important;
+    color: var(--grok-text) !important;
+  }
+
+  spark-thinking-steps .thinking-header .gds-body-l {
+    font-family: var(--grok-font-sans) !important;
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+    color: inherit !important;
+  }
+
+  spark-thinking-steps gem-icon,
+  spark-thinking-steps mat-icon.lumi-symbols {
+    font-family: "Luminous Symbols" !important;
+    color: var(--grok-text-muted) !important;
+    font-size: 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+    line-height: 18px !important;
+  }
+
+  spark-thinking-steps .thinking-collapsible.collapsed,
+  spark-thinking-steps .thinking-collapsible[aria-hidden="true"] {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  spark-thinking-steps .thinking-collapsible:not(.collapsed)[aria-hidden="false"] {
+    background-color: transparent !important;
+    border: none !important;
+    padding: 4px 0 6px 0 !important;
+    margin: 2px 0 6px 0 !important;
+  }
+
+  spark-thinking-steps .step-row .step-text,
+  spark-thinking-steps .step-row .step-text.gds-body-l {
+    font-family: var(--grok-font-sans) !important;
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+    color: var(--grok-text-muted) !important;
+    padding-block: 4px !important;
+  }
+
+  spark-thinking-steps .step-marker .vert-connector {
+    background-color: var(--grok-border-strong) !important;
+  }
+
+  [data-test-id="status-container"],
+  .processing-state-agent-working-header {
+    margin-top: 8px !important;
+  }
+
+  [data-test-id="status-container"] [data-test-id="status-text"],
+  .processing-state-agent-working-header .processing-state-text {
+    font-family: var(--grok-font-sans) !important;
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+    color: var(--grok-text-muted) !important;
+  }
+
+  [data-test-id="status-container"] [data-test-id="status-icon"] mat-icon {
+    color: var(--grok-text-muted) !important;
+  }
+
+  /* ==========================================================================
+     7. CODE BLOCKS (Grok Unified 12px Card, Transparent Header, 0.9em / 1.5)
+     ========================================================================== */
+
+  .enable-extended-and-xl-grid response-element[class~="md-has-block-component"]:has(code-block),
+  response-element[class~="md-has-block-component"]:has(code-block) {
+    max-width: 708px !important;
+    padding-inline: 0 !important;
+  }
+
+  code-block,
+  code-block.enable-luminous-code-block .code-block,
+  code-block .code-block {
+    width: 100% !important;
+    margin: 12px 0 !important;
+    margin-inline: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  code-block.enable-luminous-code-block .formatted-code-block-internal-container,
+  code-block .formatted-code-block-internal-container {
+    background-color: var(--grok-bg-code) !important;
+    border: 1px solid var(--grok-border) !important;
+    border-radius: 12px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  code-block.enable-luminous-code-block .code-block-decoration.header,
+  code-block.enable-luminous-code-block .code-block-decoration.header-formatted,
+  code-block .code-block-decoration.header,
+  code-block .code-block-decoration.header-formatted {
+    background-color: transparent !important;
+    border-bottom: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 4px 4px 4px 12px !important;
+    min-height: 1.75rem !important;
+    height: auto !important;
+    color: var(--grok-text-muted) !important;
+    font-family: var(--grok-font-sans) !important;
+    font-size: 0.75rem !important;
+    position: static !important;
+  }
+
+  code-block pre,
+  code-block pre code,
+  code-block pre code span,
+  code-block .code-container,
+  code-immersive-panel pre,
+  code-immersive-panel pre code,
+  immersive-panel pre,
+  immersive-panel pre code {
+    font-family: var(--grok-font-mono) !important;
+  }
+
+  code-block pre {
+    background-color: transparent !important;
+    margin: 0 !important;
+  }
+
+  code-block.enable-luminous-code-block pre code.formatted,
+  code-block.enable-luminous-code-block pre code.code-container,
+  code-block pre code.formatted,
+  code-block pre code.code-container,
+  code-block [data-test-id="code-content"] {
+    box-sizing: border-box !important;
+    background-color: transparent !important;
+    font-size: 0.9em !important;
+    line-height: 1.5 !important;
+    padding: 4px 12px 12px 12px !important;
+    padding-inline: 12px !important;
+  }
+
+  /* ==========================================================================
+     8. COMPOSER (Grok 28px Pill Card, 12px Padding & Stylus-Safe Selectors)
+     ========================================================================== */
+
+  .input-area-container {
+    background: transparent !important;
+  }
+
+  .bottom-container {
+    background: var(--grok-bg) !important;
+  }
+
+  input-area-v2,
+  input-area-v2[class~="lm-input-redesign"],
+  input-area-v2[class~="ui-improvements-phase-1"],
+  input-area-v2[class~="discovery-feed-theme"] {
+    max-width: 44rem !important;
+    width: calc(100% - 24px) !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    background-color: var(--grok-bg-code) !important;
+    border: 1px solid var(--grok-border) !important;
+    border-radius: 28px !important;
+    box-shadow: var(--grok-composer-shadow) !important;
+    overflow: hidden !important;
+  }
+
+  input-area-v2:focus-within,
+  input-area-v2[class~="lm-input-redesign"]:focus-within {
+    border-color: var(--grok-border-strong) !important;
+    box-shadow: var(--grok-composer-shadow-focus) !important;
+  }
+
+  input-area-v2 .input-area,
+  input-area-v2 fieldset.input-area-fieldset,
+  input-area-v2 .text-input-field,
+  input-area-v2 .text-input-field-main-area,
+  input-area-v2 input-container,
+  input-area-v2 rich-textarea {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  input-area-v2 .ql-editor,
+  input-area-v2 .ql-editor p {
+    font-family: var(--grok-font-sans) !important;
+    font-size: 15px !important;
+    line-height: 24px !important;
+    color: var(--grok-text) !important;
+    caret-color: var(--grok-text) !important;
+  }
+
+  input-area-v2 .ql-editor.ql-blank::before {
+    font-family: var(--grok-font-sans) !important;
+    font-size: 15px !important;
+    font-style: normal !important;
+    color: var(--grok-text-muted) !important;
+  }
+
+  button.send-button:not([disabled]),
+  [aria-label="Send message"]:not([disabled]) {
+    background-color: var(--grok-accent) !important;
+    color: var(--grok-on-accent) !important;
+    border-radius: 999px !important;
+  }
+
+  button.send-button:not([disabled]):hover,
+  [aria-label="Send message"]:not([disabled]):hover {
+    background-color: var(--grok-accent-hover) !important;
+  }
+
+  button.send-button:not([disabled]) mat-icon,
+  [aria-label="Send message"]:not([disabled]) mat-icon {
+    color: var(--grok-on-accent) !important;
+  }
+
+  /* ==========================================================================
+     9. MENUS & CANVAS PANEL
+     ========================================================================== */
+
+  .mat-mdc-menu-panel,
+  .mat-mdc-dialog-surface,
+  .mdc-menu-surface {
+    background-color: var(--grok-bg-elevated) !important;
+    border-color: var(--grok-border) !important;
+  }
+
+  immersive-panel,
+  code-immersive-panel,
+  generated-file-senna-preview .senna-preview-container {
+    background-color: var(--grok-bg-code) !important;
+    border: 1px solid var(--grok-border) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+  }
+
+  generated-file-senna-preview .senna-preview-container .title-container {
+    background-color: var(--grok-bg-code) !important;
+    border-bottom: 1px solid var(--grok-border) !important;
+    padding: 8px 12px !important;
+  }
+
+  generated-file-senna-preview .senna-preview-container .title {
+    font-family: var(--grok-font-sans) !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    color: var(--grok-text) !important;
+  }
+
+  generated-file-senna-preview .senna-preview-container .content {
+    background-color: var(--grok-bg-code) !important;
+  }
+
+  immersive-panel pre,
+  code-immersive-panel pre,
+  generated-file-senna-preview .senna-preview-container pre.text-content {
+    background-color: transparent !important;
+    font-family: var(--grok-font-mono) !important;
+    font-size: 0.9em !important;
+    line-height: 1.5 !important;
+    color: var(--grok-text) !important;
+    padding: 12px !important;
+    margin: 0 !important;
+  }
+
+  .chip-lr {
+    width: 22rem !important;
+    max-width: 100% !important;
+    padding: 12px 14px !important;
+    gap: 2px 12px !important;
+    background: var(--grok-bg-elevated) !important;
+    border: 1px solid var(--grok-border) !important;
+    border-radius: 16px !important;
+    color: var(--grok-text) !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
+  }
+
+  .chip-lr:hover {
+    background: var(--grok-bg-l2) !important;
+    border-color: var(--grok-border-strong) !important;
+  }
+
+  .chip-lr .file-icon-lr {
+    width: 32px !important;
+    height: 32px !important;
+    padding: 6px !important;
+    box-sizing: border-box !important;
+    background: var(--grok-hover) !important;
+    border-radius: 8px !important;
+  }
+
+  .chip-lr .file-name-lr {
+    color: var(--grok-text) !important;
+    font-family: var(--grok-font-sans) !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    line-height: 1.25rem !important;
+  }
+
+  .chip-lr .file-type-lr {
+    color: var(--grok-text-muted) !important;
+    font-family: var(--grok-font-sans) !important;
+    font-size: 0.75rem !important;
+    line-height: 1rem !important;
+  }
+
+  .chip-lr .open-button button,
+  .chip-lr .download-button button {
+    background-color: transparent !important;
+    color: var(--grok-text-muted) !important;
+    border: 1px solid var(--grok-border) !important;
+    border-radius: 999px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 0 12px !important;
+    font-size: 0.8125rem !important;
+  }
+
+  .chip-lr .open-button button:hover,
+  .chip-lr .download-button button:hover {
+    background-color: var(--grok-hover) !important;
+    color: var(--grok-text) !important;
+    border-color: var(--grok-border-strong) !important;
+  }
+
+  /* ==========================================================================
+     10. EXPLORE FURTHER (elicitations)
+     ========================================================================== */
+
+  elicitations .elicitations-message,
+  elicitations .elicitations-message.gds-headline-s {
+    font-size: 0.9375rem !important;
+    line-height: 1.4 !important;
+    font-weight: 500 !important;
+    color: var(--grok-text-muted) !important;
+    margin-bottom: 8px !important;
+  }
+
+  elicitations button.elicitation-item {
+    background-color: var(--grok-bg-l1) !important;
+    border: 1px solid var(--grok-border) !important;
+    border-radius: 12px !important;
+    color: var(--grok-text-muted) !important;
+    padding: 8px 12px !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+  }
+
+  elicitations button.elicitation-item:hover {
+    background-color: var(--grok-bg-l2) !important;
+    border-color: var(--grok-border-strong) !important;
+    color: var(--grok-text) !important;
+  }
+
+  elicitations button.elicitation-item .elicitation-label {
+    font-size: 0.875rem !important;
+    line-height: 1.35 !important;
+    color: inherit !important;
+  }
+
+  elicitations button.elicitation-item mat-icon.lumi-symbols {
+    font-family: "Luminous Symbols" !important;
+    color: var(--grok-text-muted) !important;
+  }
+
+  /* ==========================================================================
+     11. TABLES, DIVIDERS & SCROLLBARS
+     ========================================================================== */
+
+  table-block .table-block,
+  table-block .table-content {
+    background-color: transparent !important;
+  }
+
+  table-block .table-footer {
+    background-color: transparent !important;
+    border-top: 1px solid var(--grok-border) !important;
+    min-height: 40px !important;
+  }
+
+  .markdown-main-panel hr {
+    border: none !important;
+    border-top: 1px solid var(--grok-border) !important;
+    margin: 1.25rem 0 !important;
+  }
+
+  html,
+  infinite-scroller,
+  code-block code {
+    scrollbar-width: thin;
+    scrollbar-color: var(--grok-border-strong) transparent;
+  }
+}

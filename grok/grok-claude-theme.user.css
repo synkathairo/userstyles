@@ -1,0 +1,385 @@
+/* ==UserStyle==
+@name           grok.com - Claude theme
+@namespace      github.com/synkathairo/userstyles
+@version        2.0.0
+@description    Theme to make grok.com resemble claude.ai, rebuilt from MHTML snapshots
+@author         Grok UserStyle
+@preprocessor   stylus
+@var select     themeMode   "Color Mode"    ["auto:Auto (Follow System/Grok)", "light:Force Light", "dark:Force Dark"]
+@var select     proseFont   "Response Font" ["system:System Sans (Claude Default)", "serif:Serif (Claude Editorial)", "grok:Keep Grok Default"]
+@author         synkathairo (https://github.com/synkathairo)
+@updateURL      https://raw.githubusercontent.com/synkathairo/userstyles/refs/heads/master/grok/grok-claude-theme.user.css
+==/UserStyle== */
+
+@-moz-document domain("grok.com") {
+
+  /* ==========================================================================
+     1. CLAUDE DESIGN TOKENS (Extracted from claude.ai MHTML)
+     ========================================================================== */
+
+  :root {
+    --claude-clay: #d97757;
+    --claude-clay-hover: #c96442;
+    --claude-clay-soft: rgba(217, 119, 87, 0.14);
+    --claude-clay-selection: rgba(217, 119, 87, 0.24);
+
+    --claude-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --claude-font-serif: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+    --claude-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Light Mode (--cds-* from claude.ai) */
+    --claude-bg: #ffffff;
+    --claude-bg-sidebar: #fafafa;
+    --claude-bg-card: #ffffff;
+    --claude-bg-popover: #ffffff;
+    --claude-bg-user: rgba(0, 0, 0, 0.05);
+    --claude-bg-code: #fafafa;
+    --claude-bg-inline-code: rgba(0, 0, 0, 0.05);
+    --claude-hover: rgba(0, 0, 0, 0.05);
+    --claude-selected: rgba(0, 0, 0, 0.10);
+
+    --claude-text: rgba(0, 0, 0, 0.90);
+    --claude-text-secondary: rgba(0, 0, 0, 0.60);
+    --claude-text-muted: rgba(0, 0, 0, 0.44);
+    --claude-border: rgba(0, 0, 0, 0.08);
+    --claude-border-strong: rgba(0, 0, 0, 0.16);
+    --claude-composer-shadow: 0 4px 20px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(20, 20, 19, 0.10);
+    --claude-composer-shadow-focus: 0 4px 20px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(20, 20, 19, 0.22);
+  }
+
+  if (themeMode == "dark") {
+    :root {
+      --claude-bg: #191919;
+      --claude-bg-sidebar: #1f1f1f;
+      --claude-bg-card: #1f1f1f;
+      --claude-bg-popover: #303030;
+      --claude-bg-user: rgba(255, 255, 255, 0.075);
+      --claude-bg-code: #1f1f1f;
+      --claude-bg-inline-code: rgba(255, 255, 255, 0.075);
+      --claude-hover: rgba(255, 255, 255, 0.075);
+      --claude-selected: rgba(255, 255, 255, 0.15);
+
+      --claude-text: rgba(255, 255, 255, 0.93);
+      --claude-text-secondary: rgba(255, 255, 255, 0.57);
+      --claude-text-muted: rgba(255, 255, 255, 0.40);
+      --claude-border: rgba(255, 255, 255, 0.08);
+      --claude-border-strong: rgba(255, 255, 255, 0.16);
+      --claude-composer-shadow: 0 4px 20px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.10);
+      --claude-composer-shadow-focus: 0 4px 20px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.22);
+    }
+  } else if (themeMode == "auto") {
+    html.dark,
+    body.dark,
+    [data-theme="dark"],
+    .dark {
+      --claude-bg: #191919;
+      --claude-bg-sidebar: #1f1f1f;
+      --claude-bg-card: #1f1f1f;
+      --claude-bg-popover: #303030;
+      --claude-bg-user: rgba(255, 255, 255, 0.075);
+      --claude-bg-code: #1f1f1f;
+      --claude-bg-inline-code: rgba(255, 255, 255, 0.075);
+      --claude-hover: rgba(255, 255, 255, 0.075);
+      --claude-selected: rgba(255, 255, 255, 0.15);
+
+      --claude-text: rgba(255, 255, 255, 0.93);
+      --claude-text-secondary: rgba(255, 255, 255, 0.57);
+      --claude-text-muted: rgba(255, 255, 255, 0.40);
+      --claude-border: rgba(255, 255, 255, 0.08);
+      --claude-border-strong: rgba(255, 255, 255, 0.16);
+      --claude-composer-shadow: 0 4px 20px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.10);
+      --claude-composer-shadow-focus: 0 4px 20px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.22);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not(.light):not([data-theme="light"]) {
+        --claude-bg: #191919;
+        --claude-bg-sidebar: #1f1f1f;
+        --claude-bg-card: #1f1f1f;
+        --claude-bg-popover: #303030;
+        --claude-bg-user: rgba(255, 255, 255, 0.075);
+        --claude-bg-code: #1f1f1f;
+        --claude-bg-inline-code: rgba(255, 255, 255, 0.075);
+        --claude-hover: rgba(255, 255, 255, 0.075);
+        --claude-selected: rgba(255, 255, 255, 0.15);
+
+        --claude-text: rgba(255, 255, 255, 0.93);
+        --claude-text-secondary: rgba(255, 255, 255, 0.57);
+        --claude-text-muted: rgba(255, 255, 255, 0.40);
+        --claude-border: rgba(255, 255, 255, 0.08);
+        --claude-border-strong: rgba(255, 255, 255, 0.16);
+        --claude-composer-shadow: 0 4px 20px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.10);
+        --claude-composer-shadow-focus: 0 4px 20px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.22);
+      }
+    }
+  }
+
+  /* ==========================================================================
+     2. MAP GROK NATIVE CSS TOKENS TO CLAUDE
+     ========================================================================== */
+
+  :root,
+  .dark {
+    --surface-base: var(--claude-bg) !important;
+    --surface-inset: var(--claude-bg-sidebar) !important;
+    --surface-l1: var(--claude-bg-sidebar) !important;
+    --surface-l1-hover: var(--claude-hover) !important;
+    --surface-l2: var(--claude-bg-user) !important;
+    --surface-l2-active: var(--claude-selected) !important;
+    --surface-l3: var(--claude-hover) !important;
+    --surface-l4: var(--claude-selected) !important;
+    --surface-elevated: var(--claude-bg-popover) !important;
+
+    --fg-primary: var(--claude-text) !important;
+    --fg-secondary: var(--claude-text-secondary) !important;
+    --fg-tertiary: var(--claude-text-muted) !important;
+
+    --border-l1: var(--claude-border) !important;
+    --border-l2: var(--claude-border-strong) !important;
+    --border-l3: var(--claude-border-strong) !important;
+    --button-ghost-surface-hover: var(--claude-hover) !important;
+  }
+
+  /* ==========================================================================
+     3. BASE CANVAS, TYPOGRAPHY & SIDEBARS
+     ========================================================================== */
+
+  html,
+  body,
+  #grok-content-area,
+  [data-testid="drop-container"],
+  [data-testid="drop-ui"],
+  [data-testid="chat-transcript-scroller"] {
+    background-color: var(--claude-bg) !important;
+    color: var(--claude-text) !important;
+  }
+
+  if (proseFont == "system") {
+    body,
+    .response-content-markdown,
+    .response-content-markdown p,
+    .response-content-markdown li,
+    .response-content-markdown blockquote,
+    [data-bubble-text],
+    [data-testid="chat-input"] .ProseMirror {
+      font-family: var(--claude-font-sans) !important;
+    }
+  } else if (proseFont == "serif") {
+    body,
+    [data-bubble-text],
+    [data-testid="chat-input"] .ProseMirror {
+      font-family: var(--claude-font-sans) !important;
+    }
+
+    .response-content-markdown,
+    .response-content-markdown p,
+    .response-content-markdown li,
+    .response-content-markdown blockquote {
+      font-family: var(--claude-font-serif) !important;
+    }
+  }
+
+  ::selection {
+    background: var(--claude-clay-selection) !important;
+  }
+
+  #grok-content-area header {
+    background-color: transparent !important;
+    color: var(--claude-text) !important;
+  }
+
+  aside#app-sidebar {
+    background-color: var(--claude-bg-sidebar) !important;
+    border-right: 1px solid var(--claude-border) !important;
+    color: var(--claude-text) !important;
+  }
+
+  aside#right-pane {
+    background-color: var(--claude-bg-sidebar) !important;
+    border-left: 1px solid var(--claude-border) !important;
+    color: var(--claude-text) !important;
+  }
+
+  /* ==========================================================================
+     4. USER MESSAGE BUBBLE (528px, 12px Radius, Claude Alpha-1 Fill)
+     ========================================================================== */
+
+  [data-user-message-row] [data-testid="user-message"].message-bubble {
+    background-color: var(--claude-bg-user) !important;
+    color: var(--claude-text) !important;
+    border: none !important;
+    border-radius: 12px !important;
+    max-width: 528px !important;
+  }
+
+  [data-user-message-row] [data-testid="user-message"] a {
+    color: var(--claude-text) !important;
+    text-decoration: underline !important;
+  }
+
+  /* ==========================================================================
+     5. THINKING / TRACE BLOCK (TurnStatus Style)
+     ========================================================================== */
+
+  [data-testid="conversation-trace"] {
+    margin: 0 0 8px 0 !important;
+  }
+
+  [data-testid="conversation-thought-toggle"],
+  [data-testid="tool-call-expand"],
+  [data-testid="tool-call-preview"] {
+    font-family: var(--claude-font-sans) !important;
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+    font-weight: 400 !important;
+    color: var(--claude-text-secondary) !important;
+    border-radius: 8px !important;
+  }
+
+  [data-testid="conversation-thought-toggle"]:hover,
+  [data-testid="tool-call-expand"]:hover {
+    background-color: var(--claude-hover) !important;
+    color: var(--claude-text) !important;
+  }
+
+  /* ==========================================================================
+     6. ASSISTANT PROSE, HEADINGS, INLINE CODE, CODE BLOCKS & TABLES
+     ========================================================================== */
+
+  [data-testid="assistant-message"].message-bubble {
+    background: transparent !important;
+    color: var(--claude-text) !important;
+  }
+
+  .response-content-markdown {
+    font-size: 0.9375rem !important;
+    line-height: 1.5 !important;
+    color: var(--claude-text) !important;
+  }
+
+  .response-content-markdown h1,
+  .response-content-markdown h2 {
+    font-size: 1.125em !important;
+    line-height: 1.35 !important;
+    font-weight: 600 !important;
+    color: var(--claude-text) !important;
+  }
+
+  .response-content-markdown h3,
+  .response-content-markdown h4 {
+    font-size: 1em !important;
+    line-height: 1.45 !important;
+    font-weight: 600 !important;
+    color: var(--claude-text) !important;
+  }
+
+  .response-content-markdown.chat-md-links a {
+    color: var(--claude-text) !important;
+    text-decoration: underline !important;
+    text-underline-offset: 2px !important;
+    text-decoration-color: var(--claude-text-muted) !important;
+  }
+
+  .response-content-markdown.chat-md-links a:hover {
+    text-decoration-color: var(--claude-text) !important;
+  }
+
+  .response-content-markdown blockquote {
+    border-left: 2px solid var(--claude-border-strong) !important;
+    padding-left: 0.5rem !important;
+    color: var(--claude-text-secondary) !important;
+  }
+
+  /* Inline code (.cds-inline-code) */
+  .response-content-markdown :not(pre) > code,
+  [data-bubble-text] :not(pre) > code {
+    font-family: var(--claude-font-mono) !important;
+    background-color: var(--claude-bg-inline-code) !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 1px 4px !important;
+    font-size: 0.9em !important;
+    line-height: 1 !important;
+    color: var(--claude-text) !important;
+  }
+
+  /* Code blocks */
+  .response-content-markdown pre,
+  .response-content-markdown pre code,
+  .response-content-markdown pre code span {
+    font-family: var(--claude-font-mono) !important;
+  }
+
+  .response-content-markdown pre {
+    background-color: var(--claude-bg-code) !important;
+    border: 1px solid var(--claude-border) !important;
+    border-radius: 8px !important;
+    font-size: 0.875rem !important;
+    line-height: 1.625 !important;
+  }
+
+  /* Tables */
+  .response-content-markdown table {
+    border-collapse: collapse !important;
+    font-size: 0.875rem !important;
+  }
+
+  .response-content-markdown th,
+  .response-content-markdown td {
+    border-bottom: 1px solid var(--claude-border) !important;
+  }
+
+  /* ==========================================================================
+     7. COMPOSER (Single Elevated 18px Card, Terracotta Action Accent)
+     ========================================================================== */
+
+  form[data-composer][data-composer-surface="true"] {
+    background-color: var(--claude-bg-card) !important;
+    border: none !important;
+    border-radius: 18px !important;
+    box-shadow: var(--claude-composer-shadow) !important;
+    transition: box-shadow 0.15s ease !important;
+  }
+
+  form[data-composer][data-composer-surface="true"]:focus-within {
+    box-shadow: var(--claude-composer-shadow-focus) !important;
+  }
+
+  [data-composer-field],
+  [data-composer-surface="true"]:not(form) {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  [data-testid="chat-input"] .ProseMirror {
+    color: var(--claude-text) !important;
+  }
+
+  form[data-composer] button[type="submit"]:not([disabled]),
+  form[data-composer] [data-composer-action="voice"] {
+    background-color: var(--claude-clay) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+  }
+
+  form[data-composer] button[type="submit"]:not([disabled]):hover,
+  form[data-composer] [data-composer-action="voice"]:hover {
+    background-color: var(--claude-clay-hover) !important;
+  }
+
+  /* ==========================================================================
+     8. SCROLL-TO-BOTTOM BUTTON & TOOLBAR ACTIONS
+     ========================================================================== */
+
+  [data-testid="transcript-scroll-to-bottom"] button {
+    background-color: var(--claude-bg-card) !important;
+    border: 1px solid var(--claude-border) !important;
+    color: var(--claude-text) !important;
+  }
+
+  [data-testid="response-footer-actions"] button:hover,
+  [data-testid="user-message-actions"] button:hover {
+    background-color: var(--claude-hover) !important;
+  }
+}
