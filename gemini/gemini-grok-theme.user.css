@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Gemini - Grok theme
 @namespace      github.com/synkathairo/userstyles
-@version        3.8.3
+@version        3.8.5
 @description    Theme to make gemini.google.com resemble grok.com, rebuilt from MHTML snapshots
 @preprocessor   stylus
 @var select     themeMode   "Color Mode"  ["auto:Auto (Follow Gemini)", "light:Force Light", "dark:Force Dark"]
