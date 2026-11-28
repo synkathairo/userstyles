@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Gemini - Grok theme
 @namespace      github.com/synkathairo/userstyles
-@version        3.6.1
+@version        3.8.1
 @description    Theme to make gemini.google.com resemble grok.com, rebuilt from MHTML snapshots
 @preprocessor   stylus
 @var select     themeMode   "Color Mode"  ["auto:Auto (Follow Gemini)", "light:Force Light", "dark:Force Dark"]
@@ -27,6 +27,7 @@
     --grok-bg-elevated: #ffffff;
     --grok-bg-code: #f3f2f0;
     --grok-bg-code-bar: #eae8e6;
+    --grok-code-header-grad: linear-gradient(to bottom, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.35) 70%, transparent 100%);
     --grok-bg-inline-code: rgba(0, 0, 0, 0.05);
     --grok-hover: rgba(0, 0, 0, 0.04);
     --grok-selected: rgba(0, 0, 0, 0.08);
@@ -68,6 +69,7 @@
       --grok-bg-elevated: #282726;
       --grok-bg-code: #191919;
       --grok-bg-code-bar: #191919;
+      --grok-code-header-grad: linear-gradient(to bottom, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.14) 70%, transparent 100%);
       --grok-bg-inline-code: rgba(255, 255, 255, 0.08);
       --grok-hover: rgba(255, 255, 255, 0.06);
       --grok-selected: rgba(255, 255, 255, 0.12);
@@ -111,6 +113,7 @@
       --grok-bg-elevated: #282726;
       --grok-bg-code: #191919;
       --grok-bg-code-bar: #191919;
+      --grok-code-header-grad: linear-gradient(to bottom, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.14) 70%, transparent 100%);
       --grok-bg-inline-code: rgba(255, 255, 255, 0.08);
       --grok-hover: rgba(255, 255, 255, 0.06);
       --grok-selected: rgba(255, 255, 255, 0.12);
@@ -608,17 +611,46 @@
   code-block.enable-luminous-code-block .code-block-decoration.header-formatted,
   code-block .code-block-decoration.header,
   code-block .code-block-decoration.header-formatted {
-    background-color: transparent !important;
+    background: var(--grok-code-header-grad) !important;
     border-bottom: none !important;
     border-radius: 0 !important;
     margin: 0 !important;
-    padding: 4px 4px 4px 12px !important;
+    padding: 6px 6px 10px 12px !important;
     min-height: 1.75rem !important;
     height: auto !important;
     color: var(--grok-text-muted) !important;
     font-family: var(--grok-font-sans) !important;
     font-size: 0.75rem !important;
     position: static !important;
+  }
+
+  code-block .code-block-decoration .buttons {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+  }
+
+  code-block .code-block-decoration button.mdc-icon-button {
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    min-height: 26px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  code-block .code-block-decoration button.mdc-icon-button .mat-mdc-button-touch-target {
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  code-block .code-block-decoration mat-icon {
+    font-size: 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+    line-height: 16px !important;
   }
 
   code-block pre,
@@ -750,16 +782,61 @@
   }
 
   generated-file-senna-preview .senna-preview-container .title-container {
-    background-color: var(--grok-bg-code) !important;
-    border-bottom: 1px solid var(--grok-border) !important;
-    padding: 8px 12px !important;
+    height: auto !important;
+    min-height: 2.25rem !important;
+    background: var(--grok-code-header-grad) !important;
+    border-bottom: none !important;
+    padding: 6px 8px 10px 12px !important;
+  }
+
+  generated-file-senna-preview .senna-preview-container .file-icon {
+    width: 16px !important;
+    height: 16px !important;
   }
 
   generated-file-senna-preview .senna-preview-container .title {
     font-family: var(--grok-font-sans) !important;
-    font-size: 0.875rem !important;
+    font-size: 0.8125rem !important;
+    line-height: 1.25rem !important;
     font-weight: 500 !important;
+    color: var(--grok-text-muted) !important;
+  }
+
+  generated-file-senna-preview .senna-preview-container .title-container button .gds-body-m,
+  generated-file-senna-preview .senna-preview-container .title-container button .mdc-button__label {
+    font-family: var(--grok-font-sans) !important;
+    font-size: 0.8125rem !important;
+    line-height: 1.25rem !important;
+  }
+
+  generated-file-senna-preview .senna-preview-container .title-container button {
+    background-color: transparent !important;
+    color: var(--grok-text-muted) !important;
+    border: none !important;
+    border-radius: 6px !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    font-family: var(--grok-font-sans) !important;
+    font-size: 0.75rem !important;
+    padding: 0 6px !important;
+  }
+
+  generated-file-senna-preview .senna-preview-container .title-container .mdc-icon-button {
+    width: 26px !important;
+    padding: 0 !important;
+  }
+
+  generated-file-senna-preview .senna-preview-container .title-container button:hover {
+    background-color: var(--grok-hover) !important;
     color: var(--grok-text) !important;
+  }
+
+  generated-file-senna-preview .senna-preview-container .title-container mat-icon {
+    font-size: 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+    line-height: 16px !important;
+    color: inherit !important;
   }
 
   generated-file-senna-preview .senna-preview-container .content {
@@ -768,13 +845,15 @@
 
   immersive-panel pre,
   code-immersive-panel pre,
-  generated-file-senna-preview .senna-preview-container pre.text-content {
+  generated-file-senna-preview .senna-preview-container pre.text-content,
+  generated-file-senna-preview .senna-preview-container pre.text-content.gds-body-m {
     background-color: transparent !important;
+    border-radius: 0 !important;
     font-family: var(--grok-font-mono) !important;
     font-size: 0.9em !important;
     line-height: 1.5 !important;
     color: var(--grok-text) !important;
-    padding: 12px !important;
+    padding: 6px 12px 12px 12px !important;
     margin: 0 !important;
   }
 

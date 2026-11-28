@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Gemini - Claude theme
 @namespace      github.com/synkathairo/userstyles
-@version        4.10.1
+@version        4.12.1
 @description    Theme to make gemini.google.com resemble claude.ai, rebuilt from MHTML snapshots
 @preprocessor   stylus
 @var select     themeMode   "Color Mode"     ["auto:Auto (Follow Gemini)", "light:Force Light", "dark:Force Dark"]
@@ -31,7 +31,7 @@
     --claude-bg-sidebar: #fafafa;
     --claude-bg-card: #ffffff;
     --claude-bg-user: rgba(0, 0, 0, 0.05);
-    --claude-bg-code: #fafafa;
+    --claude-bg-code: #fcfcfc;
     --claude-bg-code-bar: rgba(0, 0, 0, 0.03);
     --claude-bg-inline-code: rgba(0, 0, 0, 0.05);
     --claude-hover: rgba(0, 0, 0, 0.05);
@@ -65,7 +65,7 @@
       --claude-bg-card: #1f1f1f;
       --claude-bg-popover: #303030;
       --claude-bg-user: rgba(255, 255, 255, 0.075);
-      --claude-bg-code: #1f1f1f;
+      --claude-bg-code: #1c1c1c;
       --claude-bg-code-bar: rgba(255, 255, 255, 0.04);
       --claude-bg-inline-code: rgba(255, 255, 255, 0.075);
       --claude-hover: rgba(255, 255, 255, 0.075);
@@ -101,7 +101,7 @@
       --claude-bg-card: #1f1f1f;
       --claude-bg-popover: #303030;
       --claude-bg-user: rgba(255, 255, 255, 0.075);
-      --claude-bg-code: #1f1f1f;
+      --claude-bg-code: #1c1c1c;
       --claude-bg-code-bar: rgba(255, 255, 255, 0.04);
       --claude-bg-inline-code: rgba(255, 255, 255, 0.075);
       --claude-hover: rgba(255, 255, 255, 0.075);
@@ -648,41 +648,60 @@
   code-block .formatted-code-block-internal-container {
     position: relative !important;
     background-color: var(--claude-bg-code) !important;
-    border: 1px solid var(--claude-border) !important;
-    border-radius: 8px !important;
+    border: 0.5px solid var(--claude-border) !important;
+    border-radius: 12px !important;
     padding: 0 !important;
     overflow: hidden !important;
     box-sizing: border-box !important;
   }
 
-  /* Float copy/download controls in top-right on hover, matching Claude's headerless code block */
+  /* Claude code block header: lowercase 12px regular caption (p-3.5 pb-0) + copy controls */
   code-block.enable-luminous-code-block .code-block-decoration.header,
   code-block.enable-luminous-code-block .code-block-decoration.header-formatted,
   code-block .code-block-decoration.header,
   code-block .code-block-decoration.header-formatted {
-    position: absolute !important;
-    top: 6px !important;
-    right: 6px !important;
-    left: auto !important;
-    width: auto !important;
-    min-height: 0 !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
+    position: static !important;
     background-color: transparent !important;
-    border: none !important;
-    z-index: 2 !important;
-    opacity: 0 !important;
-    transition: opacity 0.15s ease !important;
+    border-bottom: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 10px 8px 0 14px !important;
+    min-height: 1.75rem !important;
+    height: auto !important;
+    color: var(--claude-text-secondary) !important;
+    font-family: var(--claude-font-sans) !important;
+    font-size: 0.75rem !important;
+    font-weight: 400 !important;
+    text-transform: lowercase !important;
   }
 
-  code-block .formatted-code-block-internal-container:hover .code-block-decoration,
-  code-block .formatted-code-block-internal-container:focus-within .code-block-decoration {
-    opacity: 1 !important;
+  code-block .code-block-decoration .buttons {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 2px !important;
   }
 
-  code-block .code-block-decoration.header-formatted > span {
-    display: none !important;
+  code-block .code-block-decoration button.mdc-icon-button {
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    min-height: 26px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  code-block .code-block-decoration button.mdc-icon-button .mat-mdc-button-touch-target {
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  code-block .code-block-decoration mat-icon {
+    font-size: 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+    line-height: 16px !important;
   }
 
   code-block .code-block-decoration.header-formatted mat-icon {
@@ -811,22 +830,67 @@
   code-immersive-panel,
   generated-file-senna-preview .senna-preview-container {
     background-color: var(--claude-bg-code) !important;
-    border: 1px solid var(--claude-border) !important;
-    border-radius: 8px !important;
+    border: 0.5px solid var(--claude-border) !important;
+    border-radius: 12px !important;
     overflow: hidden !important;
   }
 
   generated-file-senna-preview .senna-preview-container .title-container {
-    background-color: var(--claude-bg-code) !important;
-    border-bottom: 1px solid var(--claude-border) !important;
-    padding: 10px 14px !important;
+    height: auto !important;
+    min-height: 2.25rem !important;
+    background-color: transparent !important;
+    border-bottom: none !important;
+    padding: 6px 8px 0 14px !important;
+  }
+
+  generated-file-senna-preview .senna-preview-container .file-icon {
+    width: 16px !important;
+    height: 16px !important;
   }
 
   generated-file-senna-preview .senna-preview-container .title {
     font-family: var(--claude-font-sans) !important;
-    font-size: 0.875rem !important;
+    font-size: 0.8125rem !important;
+    line-height: 1.25rem !important;
     font-weight: 500 !important;
+    color: var(--claude-text-secondary) !important;
+  }
+
+  generated-file-senna-preview .senna-preview-container .title-container button .gds-body-m,
+  generated-file-senna-preview .senna-preview-container .title-container button .mdc-button__label {
+    font-family: var(--claude-font-sans) !important;
+    font-size: 0.8125rem !important;
+    line-height: 1.25rem !important;
+  }
+
+  generated-file-senna-preview .senna-preview-container .title-container button {
+    background-color: transparent !important;
+    color: var(--claude-text-secondary) !important;
+    border: none !important;
+    border-radius: 6px !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    font-family: var(--claude-font-sans) !important;
+    font-size: 0.75rem !important;
+    padding: 0 6px !important;
+  }
+
+  generated-file-senna-preview .senna-preview-container .title-container .mdc-icon-button {
+    width: 26px !important;
+    padding: 0 !important;
+  }
+
+  generated-file-senna-preview .senna-preview-container .title-container button:hover {
+    background-color: var(--claude-hover) !important;
     color: var(--claude-text) !important;
+  }
+
+  generated-file-senna-preview .senna-preview-container .title-container mat-icon {
+    font-size: 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+    line-height: 16px !important;
+    color: inherit !important;
   }
 
   generated-file-senna-preview .senna-preview-container .content {
@@ -835,13 +899,15 @@
 
   immersive-panel pre,
   code-immersive-panel pre,
-  generated-file-senna-preview .senna-preview-container pre.text-content {
+  generated-file-senna-preview .senna-preview-container pre.text-content,
+  generated-file-senna-preview .senna-preview-container pre.text-content.gds-body-m {
     background-color: transparent !important;
+    border-radius: 0 !important;
     font-family: var(--claude-font-mono) !important;
     font-size: 0.875rem !important;
     line-height: 1.625 !important;
     color: var(--claude-text) !important;
-    padding: 14px !important;
+    padding: 8px 14px 14px 14px !important;
     margin: 0 !important;
   }
 
