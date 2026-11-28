@@ -288,9 +288,12 @@
   }
 
   bard-sidenav .mat-mdc-list-item .mdc-list-item__primary-text,
-  side-navigation-v2 .title-text {
+  side-navigation-v2 .title-text,
+  side-navigation-v2 .selected .title-text,
+  side-navigation-v2 .mdc-list-item--activated .title-text {
     color: var(--grok-text) !important;
     font-size: 13.5px !important;
+    font-weight: 400 !important;
     font-family: var(--grok-font-sans) !important;
   }
 
