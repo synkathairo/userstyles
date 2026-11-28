@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Gemini - Claude theme
 @namespace      github.com/synkathairo/userstyles
-@version        4.12.1
+@version        4.12.4
 @description    Theme to make gemini.google.com resemble claude.ai, rebuilt from MHTML snapshots
 @preprocessor   stylus
 @var select     themeMode   "Color Mode"     ["auto:Auto (Follow Gemini)", "light:Force Light", "dark:Force Dark"]
@@ -42,8 +42,8 @@
     --claude-text-muted: rgba(0, 0, 0, 0.44);
     --claude-border: rgba(0, 0, 0, 0.08);
     --claude-border-strong: rgba(0, 0, 0, 0.16);
-    --claude-composer-shadow: 0 4px 20px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(20, 20, 19, 0.10);
-    --claude-composer-shadow-focus: 0 4px 20px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(20, 20, 19, 0.22);
+    --claude-composer-shadow: 0 1px 4px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.10);
+    --claude-composer-shadow-focus: 0 2px 8px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.18);
 
     /* Luminous Code Block Syntax Tokens (Light) */
     --claude-code-text: rgba(0, 0, 0, 0.90);
@@ -76,8 +76,8 @@
       --claude-text-muted: rgba(255, 255, 255, 0.40);
       --claude-border: rgba(255, 255, 255, 0.08);
       --claude-border-strong: rgba(255, 255, 255, 0.16);
-      --claude-composer-shadow: 0 4px 20px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.10);
-      --claude-composer-shadow-focus: 0 4px 20px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.22);
+      --claude-composer-shadow: 0 1px 6px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.10);
+      --claude-composer-shadow-focus: 0 2px 10px rgba(0, 0, 0, 0.30), 0 0 0 1px rgba(255, 255, 255, 0.18);
 
       /* Luminous Code Block Syntax Tokens (Dark) */
       --claude-code-text: rgba(255, 255, 255, 0.93);
@@ -112,8 +112,8 @@
       --claude-text-muted: rgba(255, 255, 255, 0.40);
       --claude-border: rgba(255, 255, 255, 0.08);
       --claude-border-strong: rgba(255, 255, 255, 0.16);
-      --claude-composer-shadow: 0 4px 20px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.10);
-      --claude-composer-shadow-focus: 0 4px 20px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.22);
+      --claude-composer-shadow: 0 1px 6px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.10);
+      --claude-composer-shadow-focus: 0 2px 10px rgba(0, 0, 0, 0.30), 0 0 0 1px rgba(255, 255, 255, 0.18);
 
       /* Luminous Code Block Syntax Tokens (Dark) */
       --claude-code-text: rgba(255, 255, 255, 0.93);
@@ -741,8 +741,11 @@
      8. COMPOSER (Claude 14px Card, Clean Padding & Stylus-Safe Selectors)
      ========================================================================== */
 
+  input-container .input-area-container,
   .input-area-container {
     background: transparent !important;
+    max-width: 48rem !important;
+    width: 100% !important;
   }
 
   .bottom-container {
@@ -782,6 +785,22 @@
     border-radius: 0 !important;
   }
 
+  input-area-v2[class~="lm-input-redesign"] .text-input-field,
+  input-area-v2 .text-input-field {
+    min-height: 44px !important;
+    padding: 6px 10px !important;
+  }
+
+  input-area-v2 .single-line-format,
+  input-area-v2 .text-input-field_textarea-wrapper {
+    padding-block: 0 !important;
+    margin-block: 0 !important;
+  }
+
+  input-area-v2 .ql-editor {
+    padding-block: 4px !important;
+  }
+
   input-area-v2 .ql-editor,
   input-area-v2 .ql-editor p {
     font-family: var(--claude-font-sans) !important;
@@ -798,20 +817,23 @@
     color: var(--claude-text-muted) !important;
   }
 
-  button.send-button:not([disabled]),
-  [aria-label="Send message"]:not([disabled]) {
+  button.send-button.submit,
+  button.send-button:not([disabled]):not([aria-disabled="true"]),
+  [aria-label="Send message"]:not([disabled]):not([aria-disabled="true"]) {
     background-color: var(--claude-clay) !important;
     color: #ffffff !important;
-    border-radius: 10px !important;
+    border-radius: 8px !important;
   }
 
-  button.send-button:not([disabled]):hover,
-  [aria-label="Send message"]:not([disabled]):hover {
+  button.send-button.submit:hover,
+  button.send-button:not([disabled]):not([aria-disabled="true"]):hover,
+  [aria-label="Send message"]:not([disabled]):not([aria-disabled="true"]):hover {
     background-color: var(--claude-clay-hover) !important;
   }
 
-  button.send-button:not([disabled]) mat-icon,
-  [aria-label="Send message"]:not([disabled]) mat-icon {
+  button.send-button.submit mat-icon,
+  button.send-button:not([disabled]):not([aria-disabled="true"]) mat-icon,
+  [aria-label="Send message"]:not([disabled]):not([aria-disabled="true"]) mat-icon {
     color: #ffffff !important;
   }
 

@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Gemini - Grok theme
 @namespace      github.com/synkathairo/userstyles
-@version        3.8.1
+@version        3.8.3
 @description    Theme to make gemini.google.com resemble grok.com, rebuilt from MHTML snapshots
 @preprocessor   stylus
 @var select     themeMode   "Color Mode"  ["auto:Auto (Follow Gemini)", "light:Force Light", "dark:Force Dark"]
@@ -686,8 +686,11 @@
      8. COMPOSER (Grok 28px Pill Card, 12px Padding & Stylus-Safe Selectors)
      ========================================================================== */
 
+  input-container .input-area-container,
   .input-area-container {
     background: transparent !important;
+    max-width: 44rem !important;
+    width: 100% !important;
   }
 
   .bottom-container {
@@ -728,6 +731,22 @@
     border-radius: 0 !important;
   }
 
+  input-area-v2[class~="lm-input-redesign"] .text-input-field,
+  input-area-v2 .text-input-field {
+    min-height: 48px !important;
+    padding: 6px 12px !important;
+  }
+
+  input-area-v2 .single-line-format,
+  input-area-v2 .text-input-field_textarea-wrapper {
+    padding-block: 0 !important;
+    margin-block: 0 !important;
+  }
+
+  input-area-v2 .ql-editor {
+    padding-block: 4px !important;
+  }
+
   input-area-v2 .ql-editor,
   input-area-v2 .ql-editor p {
     font-family: var(--grok-font-sans) !important;
@@ -744,20 +763,23 @@
     color: var(--grok-text-muted) !important;
   }
 
-  button.send-button:not([disabled]),
-  [aria-label="Send message"]:not([disabled]) {
+  button.send-button.submit,
+  button.send-button:not([disabled]):not([aria-disabled="true"]),
+  [aria-label="Send message"]:not([disabled]):not([aria-disabled="true"]) {
     background-color: var(--grok-accent) !important;
     color: var(--grok-on-accent) !important;
     border-radius: 999px !important;
   }
 
-  button.send-button:not([disabled]):hover,
-  [aria-label="Send message"]:not([disabled]):hover {
+  button.send-button.submit:hover,
+  button.send-button:not([disabled]):not([aria-disabled="true"]):hover,
+  [aria-label="Send message"]:not([disabled]):not([aria-disabled="true"]):hover {
     background-color: var(--grok-accent-hover) !important;
   }
 
-  button.send-button:not([disabled]) mat-icon,
-  [aria-label="Send message"]:not([disabled]) mat-icon {
+  button.send-button.submit mat-icon,
+  button.send-button:not([disabled]):not([aria-disabled="true"]) mat-icon,
+  [aria-label="Send message"]:not([disabled]):not([aria-disabled="true"]) mat-icon {
     color: var(--grok-on-accent) !important;
   }
 
