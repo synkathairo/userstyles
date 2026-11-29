@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Gemini - Claude theme
 @namespace      github.com/synkathairo/userstyles
-@version        4.16.0
+@version        4.16.2
 @description    Theme to make gemini.google.com resemble claude.ai, rebuilt from MHTML snapshots
 @preprocessor   stylus
 @var select     themeMode   "Color Mode"     ["auto:Auto (Follow Gemini)", "light:Force Light", "dark:Force Dark"]
@@ -799,6 +799,18 @@
   code-block .code-container,
   code-immersive-panel pre,
   code-immersive-panel pre code,
+  immersive-panel .drive-viewer-text-panel,
+  immersive-panel .drive-viewer-text-content,
+  immersive-panel pre.drive-viewer-text-page,
+  .drive-viewer-text-panel,
+  .drive-viewer-text-content,
+  pre.drive-viewer-text-page {
+    background-color: var(--claude-bg-code) !important;
+    color: var(--claude-text) !important;
+    border-color: var(--claude-border) !important;
+    box-shadow: none !important;
+  }
+
   immersive-panel pre,
   immersive-panel pre code {
     font-family: var(--claude-font-mono) !important;
@@ -933,7 +945,10 @@
     border-color: var(--claude-border) !important;
   }
 
-  immersive-panel,
+  immersive-panel {
+    border-color: var(--claude-border) !important;
+  }
+
   code-immersive-panel,
   generated-file-senna-preview .senna-preview-container {
     background-color: var(--claude-bg-code) !important;
