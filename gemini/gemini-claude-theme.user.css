@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Gemini - Claude theme
 @namespace      github.com/synkathairo/userstyles
-@version        4.12.5
+@version        4.16.0
 @description    Theme to make gemini.google.com resemble claude.ai, rebuilt from MHTML snapshots
 @preprocessor   stylus
 @var select     themeMode   "Color Mode"     ["auto:Auto (Follow Gemini)", "light:Force Light", "dark:Force Dark"]
@@ -22,8 +22,8 @@
     --claude-clay-soft: rgba(217, 119, 87, 0.14);
     --claude-clay-selection: rgba(217, 119, 87, 0.24);
 
-    --claude-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --claude-font-serif: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+    --claude-font-sans: "Anthropic Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --claude-font-serif: "Anthropic Serif", ui-serif, Georgia, Cambria, "Times New Roman", serif;
     --claude-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
     /* Light Mode (--cds-* from claude.ai) */
@@ -196,6 +196,21 @@
   if (proseFont == "system") {
     body,
     .markdown-main-panel,
+    .markdown-main-panel h1,
+    .markdown-main-panel h2,
+    .markdown-main-panel h3,
+    .markdown-main-panel h4,
+    .markdown-main-panel h5,
+    .markdown-main-panel h6,
+    .markdown-main-panel p,
+    .markdown-main-panel li,
+    .markdown-main-panel blockquote,
+    .markdown-main-panel table,
+    .markdown-main-panel th,
+    .markdown-main-panel td,
+    table-block table,
+    table-block th,
+    table-block td,
     .query-text,
     .ql-editor,
     [class*="gds-"]:not(mat-icon):not(pre):not(code):not(.code-container):not(.gds-code):not(.gds-extended-code),
@@ -230,9 +245,21 @@
     }
 
     .markdown-main-panel,
+    .markdown-main-panel h1,
+    .markdown-main-panel h2,
+    .markdown-main-panel h3,
+    .markdown-main-panel h4,
+    .markdown-main-panel h5,
+    .markdown-main-panel h6,
     .markdown-main-panel p,
     .markdown-main-panel li,
-    .markdown-main-panel blockquote {
+    .markdown-main-panel blockquote,
+    .markdown-main-panel table,
+    .markdown-main-panel th,
+    .markdown-main-panel td,
+    table-block table,
+    table-block th,
+    table-block td {
       font-family: var(--claude-font-serif) !important;
     }
   }
@@ -292,6 +319,8 @@
   conversations-list .mat-mdc-list-item.selected,
   conversations-list a.mdc-list-item.selected,
   conversations-list .mdc-list-item--activated,
+  conversations-list .is-active,
+  conversations-list [aria-current="page"],
   .conversation.selected {
     background-color: var(--claude-selected) !important;
     color: var(--claude-text) !important;
@@ -300,10 +329,15 @@
   bard-sidenav .mat-mdc-list-item .mdc-list-item__primary-text,
   side-navigation-v2 .title-text,
   side-navigation-v2 .selected .title-text,
-  side-navigation-v2 .mdc-list-item--activated .title-text {
+  side-navigation-v2 .mdc-list-item--activated .title-text,
+  side-navigation-v2 .is-active .title-text,
+  side-navigation-v2 .gds-emphasized-body-s,
+  conversations-list .title-text,
+  conversations-list .title-text.gds-emphasized-body-s {
     color: var(--claude-text) !important;
     font-size: 0.875rem !important;
     font-weight: 400 !important;
+    font-variation-settings: normal !important;
     font-family: var(--claude-font-sans) !important;
   }
 
@@ -463,21 +497,69 @@
     color: var(--claude-text-secondary) !important;
   }
 
-  .markdown-main-panel table {
+  .markdown-main-panel .horizontal-scroll-wrapper,
+  table-block .table-block {
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .markdown-main-panel table,
+  table-block table {
     border-collapse: collapse !important;
+    border-spacing: 0 !important;
     width: 100% !important;
     font-size: 0.875rem !important;
+    line-height: 1.45 !important;
+    border: none !important;
+  }
+
+  .markdown-main-panel tr,
+  table-block tr {
+    border: none !important;
+    background-color: transparent !important;
   }
 
   .markdown-main-panel th,
-  .markdown-main-panel td {
+  .markdown-main-panel td,
+  table-block th,
+  table-block td {
+    font-size: 0.875rem !important;
+    line-height: 1.45 !important;
+    border: none !important;
     border-bottom: 1px solid var(--claude-border) !important;
-    padding: 8px 12px !important;
+    padding: 7px 12px !important;
+    vertical-align: top !important;
+    text-align: left !important;
+    color: var(--claude-text) !important;
+    background-color: transparent !important;
   }
 
-  .markdown-main-panel th {
+  .markdown-main-panel tr,
+  table-block tr {
+    border: none !important;
+    background-color: transparent !important;
+  }
+
+  .markdown-main-panel td::after,
+  .markdown-main-panel th::after,
+  table-block td::after,
+  table-block th::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .markdown-main-panel tbody tr:last-child td,
+  table-block tbody tr:last-child td {
+    border-bottom: none !important;
+  }
+
+  .markdown-main-panel th,
+  table-block th {
     font-weight: 600 !important;
     color: var(--claude-text) !important;
+    border-bottom: 1px solid var(--claude-border-strong) !important;
   }
 
   /* ==========================================================================
@@ -936,22 +1018,23 @@
     margin: 0 !important;
   }
 
+  generated-file .chip-lr,
   .chip-lr {
-    width: 22rem !important;
-    max-width: 100% !important;
-    padding: 12px 14px !important;
+    width: 100% !important;
+    max-width: 32.5rem !important;
+    padding: 14px 16px !important;
     gap: 2px 12px !important;
-    background: var(--claude-bg-card) !important;
-    border: 1px solid var(--claude-border) !important;
+    background: var(--claude-hover) !important;
+    border: none !important;
     border-radius: 12px !important;
     color: var(--claude-text) !important;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
-    transition: background-color 0.15s ease, border-color 0.15s ease !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease !important;
   }
 
+  generated-file .chip-lr:hover,
   .chip-lr:hover {
-    background: var(--claude-bg-sidebar) !important;
-    border-color: var(--claude-border-strong) !important;
+    background: var(--claude-selected) !important;
   }
 
   .chip-lr .file-icon-lr {
@@ -978,23 +1061,24 @@
     line-height: 1rem !important;
   }
 
+  /* Claude ghost action button (borderless, subtle hover fill) */
   .chip-lr .open-button button,
   .chip-lr .download-button button {
     background-color: transparent !important;
     color: var(--claude-text-secondary) !important;
-    border: 1px solid var(--claude-border) !important;
+    border: none !important;
     border-radius: 8px !important;
     height: 28px !important;
     min-height: 28px !important;
     padding: 0 10px !important;
     font-size: 0.8125rem !important;
+    font-weight: 500 !important;
   }
 
   .chip-lr .open-button button:hover,
   .chip-lr .download-button button:hover {
     background-color: var(--claude-hover) !important;
     color: var(--claude-text) !important;
-    border-color: var(--claude-border-strong) !important;
   }
 
   /* ==========================================================================
