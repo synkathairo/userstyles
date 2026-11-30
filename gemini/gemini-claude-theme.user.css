@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Gemini - Claude theme
 @namespace      github.com/synkathairo/userstyles
-@version        4.16.8
+@version        4.17.0
 @description    Theme to make gemini.google.com resemble claude.ai, rebuilt from MHTML snapshots
 @preprocessor   stylus
 @var select     themeMode   "Color Mode"     ["auto:Auto (Follow Gemini)", "light:Force Light", "dark:Force Dark"]
@@ -378,6 +378,10 @@
     margin: 0 !important;
   }
 
+  user-query-content .query-bubble-anchor {
+    width: 100% !important;
+  }
+
   .user-query-bubble-with-background {
     background-color: var(--claude-bg-user) !important;
     color: var(--claude-text) !important;
@@ -410,6 +414,25 @@
   .user-query-bubble-with-background .query-numbered-list {
     margin: 4px 0 !important;
     padding-left: 1.75rem !important;
+  }
+
+  .user-query-bubble-with-background .luminous-collapse-spacer,
+  .user-query-bubble-with-background .query-text.has-luminous-collapse-spacer .query-text-line:last-child::after {
+    width: 1.5rem !important;
+  }
+
+  .user-query-bubble-with-background .button-gutter {
+    width: 24px !important;
+    min-width: 24px !important;
+  }
+
+  .user-query-bubble-with-background .collapse-button,
+  .user-query-bubble-with-background .expand-button {
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
+    padding: 0 !important;
   }
 
   .user-query-bubble-with-background .query-text-link {
