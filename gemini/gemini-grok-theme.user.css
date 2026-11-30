@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Gemini - Grok theme
 @namespace      github.com/synkathairo/userstyles
-@version        3.12.2
+@version        3.12.5
 @description    Theme to make gemini.google.com resemble grok.com, rebuilt from MHTML snapshots
 @preprocessor   stylus
 @var select     themeMode   "Color Mode"  ["auto:Auto (Follow Gemini)", "light:Force Light", "dark:Force Dark"]
@@ -532,8 +532,32 @@
     color: var(--grok-text-muted) !important;
   }
 
-  optimistic-steering-thinking svg path {
+  optimistic-steering-thinking svg,
+  thinking-overlay svg,
+  thinking-dots-animation,
+  thinking-dots-animation svg {
+    filter: none !important;
+  }
+
+  optimistic-steering-thinking svg path,
+  thinking-overlay svg path,
+  thinking-dots-animation svg path {
     fill: currentColor !important;
+    stroke: none !important;
+  }
+
+  thinking-overlay .thinking-container,
+  thinking-overlay .thinking-container.gds-body-l,
+  thinking-overlay [data-test-id="thinking-overlay-content"] {
+    font-family: var(--grok-font-sans) !important;
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+    color: var(--grok-text-muted) !important;
+  }
+
+  thinking-overlay .thinking-dots-animation,
+  thinking-dots-animation {
+    color: var(--grok-text-muted) !important;
   }
 
   spark-thinking-steps {
