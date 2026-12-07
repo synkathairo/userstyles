@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Gemini - Claude theme
 @namespace      github.com/synkathairo/userstyles
-@version        4.17.0
+@version        4.17.1
 @description    Theme to make gemini.google.com resemble claude.ai, rebuilt from MHTML snapshots
 @preprocessor   stylus
 @var select     themeMode   "Color Mode"     ["auto:Auto (Follow Gemini)", "light:Force Light", "dark:Force Dark"]
@@ -220,6 +220,10 @@
     elicitations *:not(mat-icon):not(pre):not(code),
     .elicitations-container,
     .elicitations-message,
+    follow-up,
+    follow-up *:not(mat-icon):not(pre):not(code),
+    .follow-up-container,
+    .follow-up-text,
     .multi-suggestion-header-title,
     li.suggestion-multi-suggestion,
     [data-test-id="status-text"],
@@ -237,6 +241,10 @@
     elicitations *:not(mat-icon):not(pre):not(code),
     .elicitations-container,
     .elicitations-message,
+    follow-up,
+    follow-up *:not(mat-icon):not(pre):not(code),
+    .follow-up-container,
+    .follow-up-text,
     .multi-suggestion-header-title,
     li.suggestion-multi-suggestion,
     [data-test-id="status-text"],
@@ -1148,7 +1156,9 @@
      ========================================================================== */
 
   elicitations .elicitations-message,
-  elicitations .elicitations-message.gds-headline-s {
+  elicitations .elicitations-message.gds-headline-s,
+  follow-up .follow-up-text,
+  follow-up .follow-up-text.gds-headline-s {
     font-size: 0.9375rem !important;
     line-height: 1.4 !important;
     font-weight: 500 !important;
@@ -1156,28 +1166,41 @@
     margin-bottom: 8px !important;
   }
 
-  elicitations button.elicitation-item {
+  elicitations button.elicitation-item,
+  follow-up button.follow-up-button,
+  follow-up button.follow-up-button.lm-enabled {
     background-color: var(--claude-bg-card) !important;
     border: 1px solid var(--claude-border) !important;
     border-radius: 10px !important;
     color: var(--claude-text-secondary) !important;
+    height: auto !important;
+    min-height: 36px !important;
     padding: 8px 12px !important;
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
   }
 
-  elicitations button.elicitation-item:hover {
+  follow-up button.follow-up-button.lm-enabled::before {
+    display: none !important;
+  }
+
+  elicitations button.elicitation-item:hover,
+  follow-up button.follow-up-button:hover,
+  follow-up button.follow-up-button.lm-enabled:hover {
     background-color: var(--claude-hover) !important;
     border-color: var(--claude-border-strong) !important;
     color: var(--claude-text) !important;
   }
 
-  elicitations button.elicitation-item .elicitation-label {
+  elicitations button.elicitation-item .elicitation-label,
+  follow-up button.follow-up-button span,
+  follow-up button.follow-up-button .gds-body-m {
     font-size: 0.875rem !important;
     line-height: 1.35 !important;
     color: inherit !important;
   }
 
-  elicitations button.elicitation-item mat-icon.lumi-symbols {
+  elicitations button.elicitation-item mat-icon.lumi-symbols,
+  follow-up button.follow-up-button mat-icon.lumi-symbols {
     font-family: "Luminous Symbols" !important;
     color: var(--claude-text-muted) !important;
   }
